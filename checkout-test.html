@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AMAZONA Checkout Test</title>
+<style>
+:root{--bg:#F7F1E8;--fg:#2a1218;--card:#fff;--line:#e6dccd;--accent:#511E2C;--ok:#1d6b3a;--bad:#a11d2c;--muted:#7a6a62}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:24px max(16px,env(safe-area-inset-left,0px))}
+main{max-width:720px;margin:0 auto}
+h1{font:600 24px/1.2 Georgia,serif;color:var(--accent);margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.card h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px;color:var(--accent)}
+label{display:block;font-size:13px;color:var(--muted);margin:8px 0 4px}
+input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:var(--fg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:10px 16px;font:600 14px/1 inherit;cursor:pointer}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+button:disabled{opacity:.5;cursor:wait}
+.bowl{display:flex;justify-content:space-between;gap:12px}
+.bowl small{display:block;color:var(--muted)}
+pre{background:#1f1417;color:#f3e9dc;border-radius:10px;padding:12px;overflow-x:auto;font-size:12px;white-space:pre-wrap;word-break:break-word;margin:0}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#eee}
+.badge.ok{background:#dff1e5;color:var(--ok)}.badge.bad{background:#f7dfe2;color:var(--bad)}
+a.go{display:inline-block;margin-top:10px;font-weight:600;color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <h1>AMAZONA Checkout Test</h1>
+  <p class="sub">Sandbox only · no real money · this page is not linked from the menu</p>
+
+  <section class="card">
+    <h2>1 · Connection</h2>
+    <label for="api">Worker URL (from Cloudflare, e.g. https://amazona-checkout.xxx.workers.dev)</label>
+    <input id="api" placeholder="https://amazona-checkout.….workers.dev" autocomplete="off">
+    <div class="row"><button id="bHealth">Check connection</button></div>
+  </section>
+
+  <section class="card">
+    <h2>2 · Sandbox menu (one time)</h2>
+    <label for="admin">Admin key (the ADMIN_KEY you set in Cloudflare — not saved on this page)</label>
+    <input id="admin" type="password" autocomplete="off">
+    <div class="row"><button id="bSeed" class="ghost">Copy test bowl into Sandbox</button></div>
+  </section>
+
+  <section class="card">
+    <h2>3 · Test order</h2>
+    <div class="bowl"><div><b>V.I.A. Bowl · Starter</b><small>Twist · Takeaway (With Lid) · Pistachio Sauce</small></div><b>A$14.95</b></div>
+    <label for="name">Pickup name</label><input id="name" value="Sandbox Test">
+    <label for="phone">Mobile (optional)</label><input id="phone" inputmode="tel" placeholder="04xx xxx xxx">
+    <div class="row">
+      <button id="bQuote" class="ghost">Check price with Square</button>
+      <button id="bPay">Create Sandbox checkout</button>
+    </div>
+    <div id="link"></div>
+  </section>
+
+  <section class="card">
+    <h2>Result <span id="badge" class="badge">—</span></h2>
+    <pre id="out">Nothing yet.</pre>
+  </section>
+</main>
+<script>
+const POC = { variation_id: '4TC6HQ5XXCG57YDEPT5N4W34', quantity: 1,
+  modifiers: ['HSUBHH6WLA5GZ7KAYBP76ATU', 'YD4PJXR7QDVUY6FIJCNR5KGF', 'HDYNFB4EFKXGF3JF2LTMSKHZ'] };
+const $ = id => document.getElementById(id);
+try { $('api').value = localStorage.getItem('amz-api') || ''; } catch (e) {}
+$('api').addEventListener('change', () => { try { localStorage.setItem('amz-api', $('api').value.trim()); } catch (e) {} });
+const api = () => $('api').value.trim().replace(/\/+$/, '');
+let key = crypto.randomUUID();
+
+function show(ok, data) {
+  $('badge').textContent = ok ? 'OK' : 'Problem';
+  $('badge').className = 'badge ' + (ok ? 'ok' : 'bad');
+  $('out').textContent = JSON.stringify(data, null, 2);
+}
+async function run(btn, path, body, headers) {
+  if (!api()) { show(false, { message: 'Paste the Worker URL in step 1 first' }); return null; }
+  btn.disabled = true;
+  try {
+    const r = await fetch(api() + path, body === undefined ? {} : { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, headers || {}), body: JSON.stringify(body) });
+    const data = await r.json();
+    show(r.ok, data); return r.ok ? data : null;
+  } catch (e) { show(false, { message: 'Could not reach the Worker: ' + e.message }); return null; }
+  finally { btn.disabled = false; }
+}
+$('bHealth').onclick = e => run(e.currentTarget, '/health');
+$('bSeed').onclick = e => run(e.currentTarget, '/admin/seed-sandbox', {}, { 'x-admin-key': $('admin').value });
+$('bQuote').onclick = e => run(e.currentTarget, '/quote', { lines: [POC] });
+$('bPay').onclick = async e => {
+  $('link').textContent = '';
+  const d = await run(e.currentTarget, '/checkout', { lines: [POC], expected_total_cents: 1495, idempotency_key: key,
+    pickup: { name: $('name').value, phone: $('phone').value } });
+  if (d && d.url) {
+    key = crypto.randomUUID();
+    const a = document.createElement('a'); a.className = 'go'; a.href = d.url; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = `Open Square ${d.environment} checkout (A$${d.total}) →`;
+    $('link').appendChild(a);
+  }
+};
+</script>
+</body>
+</html>
