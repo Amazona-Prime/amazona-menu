@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Order AMAZONA Gordon | Açaí, Drinks &amp; Desserts</title>
+<meta name="description" content="Order organic açaí soft serve bowls, specialty coffee, ceremonial matcha, cold-pressed juices and Basque cheesecake from AMAZONA at Gordon Centre for pickup.">
+<link rel="canonical" href="https://menu.amazona.com.au/">
+<meta name="theme-color" content="#511E2C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AMAZONA">
+<meta property="og:title" content="Order AMAZONA Gordon | Açaí, Drinks &amp; Desserts">
+<meta property="og:description" content="Organic açaí soft serve bowls, coffee, matcha, cold-pressed juices and Basque cheesecake. Order for pickup at Gordon Centre.">
+<meta property="og:url" content="https://menu.amazona.com.au/">
+<meta property="og:image" content="https://items-images-production.s3.us-west-2.amazonaws.com/files/36111907d204329119566e265093c225f0b3ea9d/original.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://square-web-production-f.squarecdn.com/files/6578b995114426622dd99b3cf621e619a5b2d3d6/original.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@1,400;1,500&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+html,body{margin:0}body{font-family:var(--ui);-webkit-text-size-adjust:100%}img{max-width:100%}
+/* Layout: burgundy hero band → size guide strip → signature grid → Build Your Bowl → visit band; sticky order bar at bottom */
+:root{
+  --burgundy:#511E2C; --blue:#DCEFFD; --cream:#F7F1E8; --gold:#C4993B; --acai:#3E1A3A;
+  --bg:#F7F1E8; --surface:#FFFFFF; --fg:#2A1418; --muted:#6E5A5E; --line:#E6DACB;
+  --hero-bg:#511E2C; --hero-fg:#F7F1E8; --chip:#DCEFFD; --chip-fg:#511E2C;
+  --accent:#511E2C; --accent-fg:#F7F1E8; --gold-ink:#8A6A22;
+  --display:"Playfair Display",Georgia,"Times New Roman",serif;
+  --tag:"Lora",Georgia,serif;
+  --ui:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1C1013; --surface:#26161B; --fg:#F4EADF; --muted:#BFA9AC; --line:#3D262D;
+  --hero-bg:#3A141F; --hero-fg:#F7F1E8; --chip:#2C3E4C; --chip-fg:#DCEFFD;
+  --accent:#DCEFFD; --accent-fg:#3A141F; --gold-ink:#D9B25A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1C1013; --surface:#26161B; --fg:#F4EADF; --muted:#BFA9AC; --line:#3D262D;
+  --hero-bg:#3A141F; --hero-fg:#F7F1E8; --chip:#2C3E4C; --chip-fg:#DCEFFD;
+  --accent:#DCEFFD; --accent-fg:#3A141F; --gold-ink:#D9B25A; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--ui);font-size:15px;line-height:1.55;padding-bottom:96px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+.eyebrow{font-family:var(--ui);font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* Hero */
+.hero{background:var(--hero-bg);color:var(--hero-fg);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 20px);padding-bottom:40px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.wordmark{font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:.18em}
+.descriptor{font-size:10px;letter-spacing:.24em;opacity:.8}
+.hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;margin-top:36px}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.05;font-weight:600}
+.hero .tagline{font-family:var(--tag);font-style:italic;font-size:19px;color:var(--gold);margin:10px 0 18px}
+.hero p.lead{max-width:44ch;opacity:.9;margin:0 0 22px}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 20px;font-weight:600;font-size:14px;text-decoration:none;border:1.5px solid transparent;cursor:pointer}
+.btn-light{background:var(--blue);color:#511E2C}
+.btn-ghost{border-color:rgba(247,241,232,.5);color:var(--hero-fg);background:transparent}
+.facts{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:12px;letter-spacing:.06em;opacity:.85}
+.facts span::before{content:"✦ ";color:var(--gold)}
+.swirl{aspect-ratio:1;max-width:340px;width:100%;justify-self:center;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#7B3A6E 0 12%,transparent 13%),
+  conic-gradient(from 40deg,#3E1A3A,#6B2C5E,#3E1A3A,#5A2350,#3E1A3A);
+  box-shadow:inset 0 0 0 14px rgba(220,239,253,.18),0 24px 60px rgba(0,0,0,.35);position:relative}
+.swirl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.swirl::after{z-index:1;content:"100% Amazon Power";position:absolute;bottom:14%;left:50%;transform:translateX(-50%);
+  background:var(--cream);color:#511E2C;font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap}
+
+/* Size guide */
+.sizes{padding-block:28px;border-bottom:1px solid var(--line)}
+.size-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.size{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:2px}
+.size b{font-family:var(--display);font-size:18px}
+.size small{color:var(--muted);font-size:12px}
+.cup{height:28px;display:flex;align-items:flex-end;margin-bottom:6px}
+.cup i{display:block;background:var(--acai);border-radius:3px 3px 10px 10px;opacity:.85}
+
+/* Menu */
+section.block{padding-block:40px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.sec-head h2{font-size:clamp(26px,4vw,36px);font-weight:600}
+.sec-head p{color:var(--muted);margin:6px 0 0;max-width:52ch}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.photo{aspect-ratio:4/3;position:relative;display:flex;align-items:flex-end;padding:12px;
+  background:radial-gradient(120% 90% at 30% 20%,#6B2C5E,#3E1A3A 70%)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo .badge{position:relative;z-index:1}
+.photo .ph{position:absolute;top:12px;right:12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,241,232,.7)}
+.badge{background:var(--cream);color:#511E2C;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.card-body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:21px;font-weight:600}
+.card .desc{color:var(--muted);font-size:13.5px;margin:0}
+.card .base{font-size:11px;letter-spacing:.08em;color:var(--gold-ink);text-transform:uppercase;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.opt{border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:10px;padding:7px 10px;font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;min-width:66px}
+.opt span{color:var(--muted);font-size:12px}
+.opt[aria-pressed="true"]{background:var(--chip);border-color:var(--chip-fg);color:var(--chip-fg)}
+.opt[aria-pressed="true"] span{color:var(--chip-fg)}
+.add{background:var(--accent);color:var(--accent-fg);border:0;border-radius:12px;padding:11px;font-weight:600;font-size:14px;cursor:pointer}
+
+/* Build your bowl */
+.byo{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.step h3{font-size:18px;font-weight:600;margin-bottom:4px;display:flex;gap:10px;align-items:baseline}
+.step h3 em{font-family:var(--ui);font-style:normal;font-size:11px;letter-spacing:.18em;color:var(--gold-ink)}
+.step .hint{color:var(--muted);font-size:13px;margin:0 0 12px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;padding:8px 12px;font-size:13px;cursor:pointer}
+.pill span{color:var(--muted);margin-left:6px;font-size:12px}
+.pill[aria-pressed="true"]{background:var(--chip);border-color:var(--chip-fg);color:var(--chip-fg)}
+.pill[aria-pressed="true"] span{color:var(--chip-fg)}
+.summary{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);background:var(--hero-bg);color:var(--hero-fg);border-radius:20px;padding:20px}
+.summary h3{font-size:22px;font-weight:600}
+.summary ul{list-style:none;padding:0;margin:14px 0;font-size:13px;display:flex;flex-direction:column;gap:6px}
+.summary li{display:flex;justify-content:space-between;gap:12px;opacity:.9}
+.summary .total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(247,241,232,.25);padding-top:12px;margin-bottom:14px}
+.summary .total b{font-family:var(--display);font-size:28px;font-variant-numeric:tabular-nums}
+.summary .btn{width:100%}
+
+/* Visit */
+.visit{background:var(--surface);border-top:1px solid var(--line)}
+.visit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-block:36px}
+.visit h3{font-size:18px;margin-bottom:6px}
+.visit p{margin:0;color:var(--muted);font-size:14px}
+.note{font-size:12px;color:var(--muted);padding-block:18px;border-top:1px solid var(--line)}
+
+/* Order bar */
+.orderbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--hero-bg);color:var(--hero-fg);
+  padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));padding-top:12px;box-shadow:0 -10px 30px rgba(0,0,0,.2)}
+.orderbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.orderbar .count{font-size:13px;opacity:.85}
+.orderbar b{font-family:var(--display);font-size:20px;font-variant-numeric:tabular-nums}
+.drawer{position:fixed;inset:0;z-index:30;background:rgba(20,8,12,.5);display:flex;justify-content:flex-end}
+.panel{background:var(--bg);color:var(--fg);width:min(420px,100%);height:100%;overflow:auto;
+  padding:calc(20px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) 20px;display:flex;flex-direction:column;gap:14px}
+.panel h2{font-size:26px}
+.line{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.line small{display:block;color:var(--muted);font-size:12px}
+.line button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:12px;padding:0;margin-top:4px}
+.empty{color:var(--muted)}
+.close{align-self:flex-end;background:none;border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:6px 12px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:13px;z-index:40}
+
+/* Category nav */
+.catnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:16;background:var(--bg)}
+.catnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.catnav a{flex:none;text-decoration:none;color:var(--fg);font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line)}
+.catnav a:hover{background:var(--chip);color:var(--chip-fg)}
+section[id]{scroll-margin-top:70px}
+
+/* Drinks */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tab{border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.drinks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.dimg{width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none;background:var(--chip)}
+.dgrp{grid-column:1/-1;margin-top:14px}
+.dgrp:first-child{margin-top:0}
+.dgrp h3{font-size:20px;font-weight:600}
+.dgrp p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.drink{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-align:left;color:var(--fg);cursor:pointer;width:100%;font-size:14px;min-width:0}
+.drink:hover{border-color:var(--chip-fg)}
+.drink b{font-family:var(--display);font-size:17px;font-weight:600;display:block}
+.drink small{color:var(--muted);font-size:12.5px;display:block}
+.drink .pr{color:var(--muted);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.drink .plus{flex:none;width:30px;height:30px;border-radius:50%;background:var(--chip);color:var(--chip-fg);display:grid;place-items:center;font-weight:700}
+.matcha-note{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;font-size:13px;color:var(--muted)}
+.matcha-note i{flex:none;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#9CC36B,#5E8A3A)}
+.sheet{position:fixed;inset:0;z-index:30;background:rgba(20,8,12,.5);display:flex;align-items:flex-end;justify-content:center}
+.sheet-panel{background:var(--bg);color:var(--fg);width:min(520px,100%);max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;
+  padding:20px max(20px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px}
+.sheet-panel h2{font-size:26px}
+.sheet-panel .desc{color:var(--muted);margin:0;font-size:14px}
+.sheet-panel .grp b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:8px}
+.sheet-add{background:var(--accent);color:var(--accent-fg);border:0;border-radius:14px;padding:14px;font-weight:700;font-size:15px;cursor:pointer}
+.upsell{background:var(--chip);color:var(--chip-fg);border-radius:14px;padding:12px 14px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.upsell a{color:var(--chip-fg);font-weight:700}
+
+/* Desserts (Onena burgundy band in both themes) */
+.dessert-band{background:#4B1D2B;color:#F7F1E8}
+.dessert-band .sec-head p{color:rgba(247,241,232,.78)}
+.dessert-band h2{max-width:22ch}
+.bq-sub{color:#C4993B;margin:28px 0 12px}
+.bq-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;background:rgba(247,241,232,.06);border:1px solid rgba(196,153,59,.35);border-radius:20px;padding:16px}
+.bq-hero img{width:100%;border-radius:14px;display:block}
+.bq-hero h3{font-size:28px;font-weight:600;color:#F7F1E8}
+.bq-hero p{color:rgba(247,241,232,.78);margin:6px 0 14px}
+.bq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.bq{background:rgba(247,241,232,.05);border:1px solid rgba(196,153,59,.28);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.bq img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#4B1D2B}
+.bq .ph2{aspect-ratio:16/10;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#F2D9A6,#C99A52 60%,#4B1D2B 61%);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#4B1D2B}
+.bq-body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.bq h4{margin:0;font-family:var(--display);font-size:19px;font-weight:600;color:#F7F1E8}
+.bq p{margin:0;font-family:var(--tag);font-style:italic;font-size:14px;color:rgba(247,241,232,.78)}
+.bq-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:8px}
+.bq-row span{font-size:15px;color:#F7F1E8;font-variant-numeric:tabular-nums}
+.bq-add{background:#C4993B;color:#3A141F;border:0;border-radius:999px;padding:9px 16px;font-weight:700;font-size:13px;cursor:pointer}
+.bq-foot{font-size:12px;color:rgba(247,241,232,.65);margin:22px 0 0}
+.bq-tag{align-self:flex-start;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#3A141F;background:#C4993B;padding:3px 8px;border-radius:999px}
+
+@media (max-width:860px){
+  .drinks{grid-template-columns:1fr}
+  .bq-grid{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .byo{grid-template-columns:1fr}
+  .summary{position:static}
+  .visit-grid{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .hero-grid{grid-template-columns:1fr}
+  .swirl{max-width:200px;order:-1}
+  .grid{grid-template-columns:1fr}
+  .size-row{grid-template-columns:repeat(2,1fr)}
+  .bq-hero{grid-template-columns:1fr}
+  .bq-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){.add,.opt,.pill,.btn{transition:background .15s,color .15s,border-color .15s}}
+</style>
+
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <div class="wordmark">AMAZONA</div>
+        <div class="descriptor">AÇAÍ · CAFÉ · KITCHEN · DESSERTS</div>
+      </div>
+      <a class="btn btn-light" href="https://www.amazona.com.au/s/order" target="_blank" rel="noopener">Order pickup</a>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow" style="color:var(--gold)">The Açaí Collection · Gordon</div>
+        <h1>Pure açaí, served as soft serve.</h1>
+        <p class="tagline">Wild Roots. Fine Craft.</p>
+        <p class="lead">Every bowl starts with 100% Amazon Power organic açaí, swirled cold and thick, then built with fresh fruit, crunch and housemade sauces.</p>
+        <div class="cta-row">
+          <a class="btn btn-light" href="#menu">See the bowls</a>
+          <a class="btn btn-ghost" href="#build">Build your own</a>
+        </div>
+        <div class="facts"><span>Organic açaí soft serve</span><span>Vegan coconut base available</span><span>Gordon Centre</span></div>
+      </div>
+      <div class="swirl"><img src="https://items-images-production.s3.us-west-2.amazonaws.com/files/36111907d204329119566e265093c225f0b3ea9d/original.png" alt="AMAZONA's Signature açaí bowl" fetchpriority="high"></div>
+    </div>
+  </div>
+</header>
+
+<nav class="catnav" aria-label="Menu sections">
+  <div class="wrap">
+    <a href="#menu">Açaí bowls</a><a href="#build">Build your bowl</a><a href="#drinks">Coffee &amp; tea</a><a href="#drinks" data-tab="fresh">Juices &amp; smoothies</a><a href="#desserts">Desserts</a>
+  </div>
+</nav>
+
+<section class="sizes">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--gold-ink)">Pick your size</div>
+    <div class="size-row" id="sizeRow"></div>
+  </div>
+</section>
+
+<section class="block" id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>Signature bowls</h2>
+        <p>Each signature is built on organic açaí, granola, strawberries and banana. Choose a size, then add it to your order.</p>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="block" id="build" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>Build your bowl</h2>
+        <p>Start from the V.I.A. Original (açaí, granola, strawberries, banana), then add what you love. The total updates as you go.</p>
+      </div>
+    </div>
+    <div class="byo">
+      <div id="steps"></div>
+      <aside class="summary" aria-live="polite">
+        <div class="eyebrow" style="color:var(--gold)">Your bowl</div>
+        <h3>V.I.A. Original</h3>
+        <ul id="sumList"></ul>
+        <div class="total"><span>Total AUD</span><b id="sumTotal">0</b></div>
+        <button class="btn btn-light" id="byoAdd" type="button">Add to order</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="drinks" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>Drinks</h2>
+        <p>Specialty coffee from Gabriel Coffee Roasters and ceremonial grade Uji &amp; Mie blend matcha. Thai teas, chai and leaf tea, smoothies, cold-press juice and shakes too. Tap a drink to choose size, milk and extras.</p>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Drink type">
+      <button class="tab" role="tab" type="button" data-t="coffee" aria-selected="true">Coffee</button>
+      <button class="tab" role="tab" type="button" data-t="matcha" aria-selected="false">Matcha</button>
+      <button class="tab" role="tab" type="button" data-t="thai" aria-selected="false">Thai tea</button>
+      <button class="tab" role="tab" type="button" data-t="chai" aria-selected="false">Chai, tea &amp; chocolate</button>
+      <button class="tab" role="tab" type="button" data-t="fresh" aria-selected="false">Juices, smoothies &amp; shakes</button>
+    </div>
+    <div id="matchaNote" class="matcha-note" hidden><i aria-hidden="true"></i><span>Ceremonial grade Uji &amp; Mie blend matcha. Our strawberry purée is made in house.</span></div>
+    <div class="drinks" id="drinkList"></div>
+  </div>
+</section>
+
+<section class="block dessert-band" id="desserts">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow" style="color:var(--gold)">Basque cheesecake by Onena</div>
+        <h2>A deeply caramelised crust. A molten, custard heart.</h2>
+        <p>Baked daily in Sydney. Enjoy the Original as it is, or have it finished by hand with a topping when you order.</p>
+      </div>
+    </div>
+    <div class="bq-hero" id="bqOriginal"></div>
+    <div class="eyebrow bq-sub">Signature topped · per slice</div>
+    <div class="bq-grid" id="bqGrid"></div>
+    <div class="eyebrow bq-sub">Also from our dessert counter</div>
+    <div class="bq-grid" id="moreDesserts"></div>
+    <p class="bq-foot">All cheesecakes contain milk and egg. Selected toppings contain tree nuts, wheat/gluten and soy. Whole cakes for gifting are available to pre-order in store.</p>
+  </div>
+</section>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <button class="close" id="closeSheet" type="button">Close</button>
+    <h2 id="sheetTitle"></h2>
+    <p class="desc" id="sheetDesc"></p>
+    <div id="sheetGroups"></div>
+    <button class="sheet-add" id="sheetAdd" type="button"></button>
+  </div>
+</div>
+
+<footer class="visit">
+  <div class="wrap">
+    <div class="visit-grid">
+      <div><h3>Visit</h3><p>Shop 17–18, Gordon Centre<br>802–808 Pacific Highway, Gordon NSW</p></div>
+      <div><h3>Open every day</h3><p>7am to 9pm. Closed 25 December, when Gordon Centre closes.</p></div>
+      <div><h3>Pickup</h3><p>Order ahead and collect from the açaí counter.</p></div>
+    </div>
+    <p class="note">Açaí is a natural product, so colour and texture vary a little from bowl to bowl. Our kitchen handles nuts, gluten, milk and soy; please tell us about any allergy.</p>
+  </div>
+</footer>
+
+<div class="orderbar">
+  <div class="wrap">
+    <div><div class="count" id="barCount">Your order is empty</div><b id="barTotal">0</b></div>
+    <button class="btn btn-light" id="openCart" type="button">View order</button>
+  </div>
+</div>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <button class="close" id="closeCart" type="button">Close</button>
+    <h2 id="cartTitle">Your order</h2>
+    <div id="lines"></div>
+    <div class="upsell" id="upsell" hidden><span>Add an iced matcha or coffee to your bowl?</span><a href="#drinks" id="upsellGo">See drinks</a></div>
+    <div class="upsell" id="upsell2" hidden><span>Finish with a slice of Basque cheesecake, from 9.9</span><a href="#desserts" id="upsellGo2">See desserts</a></div>
+    <div class="line" style="border:0"><strong>Total AUD</strong><strong id="cartTotal" style="font-variant-numeric:tabular-nums">0</strong></div>
+    <a class="btn" style="background:var(--accent);color:var(--accent-fg)" href="https://www.amazona.com.au/s/order" target="_blank" rel="noopener">Continue to checkout</a>
+    <p class="empty" style="font-size:12px;margin:0">Checkout opens our secure Square ordering page. Add the same items there, then choose your pickup time and pay.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const SIZES=[{k:"Starter",oz:""},{k:"Classic",oz:"8 oz"},{k:"Power",oz:"12 oz"},{k:"Ultimate",oz:"16 oz"}];
+const PIC={"Warrior Protein+": "https://items-images-production.s3.us-west-2.amazonaws.com/files/826160bff963a73ecf88d59497cac99b4c392ab1/original.png", "Amazona's Signature": "https://items-images-production.s3.us-west-2.amazonaws.com/files/36111907d204329119566e265093c225f0b3ea9d/original.png", "Biscoff Lover": "https://items-images-production.s3.us-west-2.amazonaws.com/files/21808d2409ab3311fc51a25b91d75e56a10be74f/original.png", "Dubai Chocolate": "https://items-images-production.s3.us-west-2.amazonaws.com/files/519cb8a8d7c4a548b659336c8314acbdf7d12db1/original.png", "Kinder Bueno Lover": "https://items-images-production.s3.us-west-2.amazonaws.com/files/c2090cdf53dddbc7c37b398872bf0057d755cb6d/original.png", "Nutella Lover": "https://items-images-production.s3.us-west-2.amazonaws.com/files/e0cf59a45bb979694b81c67abc1d0b44811bc53d/original.png", "PB & J": "https://items-images-production.s3.us-west-2.amazonaws.com/files/18445e3d8ca6ff6930b8fcb6769ef7f1915fbd5b/original.png", "Pistachio Lover": "https://items-images-production.s3.us-west-2.amazonaws.com/files/e62b14d941514ec12e32c96bcfededda0b190759/original.png", "Zeus": "https://items-images-production.s3.us-west-2.amazonaws.com/files/8e4c5b9b4ad816a0f72871acad2417aa6b7fd89b/original.png", "VIA": "https://items-images-production.s3.us-west-2.amazonaws.com/files/8a9060c7b313166eb43f665bbe0f0e06c1a799a1/original.png", "New York Banana Pudding": "https://items-images-production.s3.us-west-2.amazonaws.com/files/8b90b5887f3c009fcca341dfab57dc0b68983c6b/original.png", "Strawberry Fondue Cup": "https://items-images-production.s3.us-west-2.amazonaws.com/files/76d99860c760ec3048a7f3145aaf9d25405d4dc9/original.png", "Brooklyn Brownie NYC Style Cookie": "https://items-images-production.s3.us-west-2.amazonaws.com/files/de215c24023acf5ae889e096d5f34894dd09ece7/original.jpeg", "Manhattan Monster NYC Style Cookie": "https://items-images-production.s3.us-west-2.amazonaws.com/files/9b39071f22b59ecec09302cfc24f172e2ebf4005/original.jpeg", "New Yorker NYC Style Cookie": "https://items-images-production.s3.us-west-2.amazonaws.com/files/7e4cfa5496dcfac99fc7b2c45cf0f01aa1e28763/original.jpeg", "Penn Street Pistachio NYC Style Cookie": "https://items-images-production.s3.us-west-2.amazonaws.com/files/d7100d1ae30b2fd4487aafa98b556d74d2829e84/original.png", "Acai Activate Smoothie": "https://items-images-production.s3.us-west-2.amazonaws.com/files/aa8494771341f87dbc61318c435ee3e89cf73873/original.png", "Booster Smoothie": "https://items-images-production.s3.us-west-2.amazonaws.com/files/0fe9ba17067c3cafff9a83caddc9c7764cd838b7/original.png", "Detox Smoothie": "https://items-images-production.s3.us-west-2.amazonaws.com/files/5e502ba3794605c255dc31d6dae637903c51db35/original.png", "Energise Smoothie": "https://items-images-production.s3.us-west-2.amazonaws.com/files/f3984141fc87448f5b8d0c716303bdc3dc9b3ef0/original.png", "Reboot Smoothie": "https://items-images-production.s3.us-west-2.amazonaws.com/files/d10ffb892e00650330cbd9894e52437ab16d2eba/original.png", "Vitality Smoothie": "https://items-images-production.s3.us-west-2.amazonaws.com/files/5921226e85b4369303eac8a3a557038011bb269a/original.png"};
+const BOWLS=[
+ {n:"Amazona's Signature",tag:"House signature",d:"Thai coconut milk ice cream, peanut butter, coconut shreds and chia seeds.",p:{Starter:15.95,Classic:17.95,Power:19.95,Ultimate:21.95}},
+ {n:"Dubai Chocolate",tag:"Most loaded",d:"Dates, chocolate, pistachio kataifi, pistachio and Nutella sauces, pistachios and rose petals.",p:{Starter:16.95,Classic:18.95,Power:20.95,Ultimate:22.95}},
+ {n:"Zeus",tag:"Superfood",d:"Kiwi, passionfruit and pulp, coconut, goji berries, 3-mix quinoa, chia and golden flaxseed.",p:{Starter:17.95,Classic:19.95,Power:21.95,Ultimate:23.95}},
+ {n:"Pistachio Lover",d:"Pistachio sauce, crushed pistachios and rose petals. Nutty, creamy, lightly floral.",p:{Starter:14.95,Classic:16.95,Power:18.95,Ultimate:20.95}},
+ {n:"Biscoff Lover",d:"Biscoff sauce and Biscoff biscuit for that caramel-spice crunch.",p:{Starter:13.95,Classic:15.95,Power:17.95,Ultimate:19.95}},
+ {n:"Kinder Bueno Lover",d:"Bueno sauce and a Kinder Bueno bar: crisp wafer, hazelnut cream.",p:{Starter:14.95,Classic:16.95,Power:18.95,Ultimate:20.95}},
+ {n:"Nutella Lover",d:"Nutella sauce, Nutella biscuit and coconut shreds.",p:{Starter:14.95,Classic:16.95,Power:18.95,Ultimate:20.95}},
+ {n:"PB & J",d:"Peanut butter, raspberries and our housemade organic chia jam.",p:{Starter:14.95,Classic:16.95,Power:18.95,Ultimate:20.95}},
+ {n:"Warrior Protein+",tag:"Post-workout",d:"Plant protein, peanut butter and cacao nibs.",p:{Classic:19.95,Power:21.95,Ultimate:23.95}}
+];
+const VIA={Starter:11.95,Classic:13.95,Power:15.95,Ultimate:17.95};
+const BYO=[
+ {id:"base",t:"Soft serve base",hint:"Choose one.",single:true,items:[["Organic açaí",0],["Açaí & vegan coconut twist",0],["Vegan coconut",0]]},
+ {id:"size",t:"Size",hint:"Classic 8 oz · Power 12 oz · Ultimate 16 oz.",single:true,items:Object.entries(VIA)},
+ {id:"fruit",t:"Fresh fruit",hint:"Add as many as you like.",items:[["Banana",2],["Strawberries",2],["Blueberries",2],["Raspberries",2],["Kiwi",2],["Apple",2],["Passionfruit",2]]},
+ {id:"crunch",t:"Crunch",hint:"Granola and crushed nuts.",items:[["Granola (Amazon Power)",2],["Gluten-free granola",2.5],["Supergrains granola",2.5],["Paleo probiotic granola",3],["Keto granola",3],["Crushed pistachios",3],["Crushed macadamia",3],["Crushed almonds",2.5]]},
+ {id:"drizzle",t:"Drizzles & butters",hint:"Sauces, spreads and nut butters.",items:[["Pistachio sauce",3],["Organic honey",2.5],["Nutella",2],["Biscoff",2],["Bueno",2.5],["Italian chocolate",2.5],["Passionfruit pulp",2],["Condensed milk",2],["Raspberry & chia jam",2.5],["Peanut butter",2],["Almond butter",3]]},
+ {id:"fun",t:"Extras",hint:"Ice cream, treats and superfoods.",items:[["Coconut milk ice cream",3],["Thai milk tea ice cream",3],["Mango ice cream",3],["Pistachio kataifi",3],["Brownie bites",2],["Kinder Bueno stick",2],["Marshmallows",2],["Nutella biscuit",1.5],["Biscoff biscuit",1],["Oreo cookie",1],["Biscoff crumbs",1],["Oreo crumbs",1],["Choc chip mini cookies",1],["Chocolate mini bar",1],["Cacao nibs",1],["Chia seeds",1],["Organic goji berries",1],["3-mix quinoa",1],["Golden flaxseeds",1],["Shredded coconut",1],["Organic dates",2],["Organic figs",2],["Rose petals",0.5],["Plant protein powder",4]]}
+];
+const fmt=v=>{let s=(Math.round(v*100)/100).toFixed(2);return s.replace(/\.?0+$/,"")};
+const cart=[];
+const $=id=>document.getElementById(id);
+
+$("sizeRow").innerHTML=SIZES.map((s,i)=>`<div class="size"><div class="cup"><i style="width:${14+i*5}px;height:${12+i*5}px"></i></div><b>${s.k}</b><small>${s.oz||"Our lightest bowl"}</small></div>`).join("");
+
+$("grid").innerHTML=BOWLS.map((b,i)=>{
+  const keys=SIZES.map(s=>s.k).filter(k=>b.p[k]);
+  const def=keys.includes("Power")?"Power":keys[0];
+  return `<article class="card" data-i="${i}" data-size="${def}">
+   <div class="photo">${PIC[b.n]?`<img src="${PIC[b.n]}" alt="${b.n} açaí bowl" loading="lazy">`:""}${b.tag?`<span class="badge">${b.tag}</span>`:""}</div>
+   <div class="card-body">
+    <h3>${b.n}</h3>
+    <div class="base">Açaí · granola · strawberry · banana +</div>
+    <p class="desc">${b.d}</p>
+    <div class="opts" role="group" aria-label="Size">${keys.map(k=>`<button type="button" class="opt" data-k="${k}" aria-pressed="${k===def}">${k}<span>${fmt(b.p[k])}</span></button>`).join("")}</div>
+    <button type="button" class="add">Add ${def} · ${fmt(b.p[def])}</button>
+   </div></article>`}).join("");
+
+$("grid").addEventListener("click",e=>{
+  const card=e.target.closest(".card"); if(!card)return;
+  const b=BOWLS[card.dataset.i];
+  const opt=e.target.closest(".opt");
+  if(opt){card.dataset.size=opt.dataset.k;card.querySelectorAll(".opt").forEach(o=>o.setAttribute("aria-pressed",o===opt));
+    card.querySelector(".add").textContent=`Add ${opt.dataset.k} · ${fmt(b.p[opt.dataset.k])}`;return}
+  if(e.target.closest(".add")){const k=card.dataset.size;addLine(b.n,k,b.p[k])}
+});
+
+const sel={base:"Organic açaí",size:"Power"};BYO.forEach(g=>{if(!g.single)sel[g.id]=new Set()});
+$("steps").innerHTML=BYO.map((g,gi)=>`<div class="step"><h3><em>${String(gi+1).padStart(2,"0")}</em>${g.t}</h3><p class="hint">${g.hint}</p>
+ <div class="pills" data-g="${g.id}">${g.items.map(([n,p])=>`<button type="button" class="pill" data-n="${n}" aria-pressed="${g.single?sel[g.id]===n:false}">${n}${g.id==="size"?`<span>${fmt(p)}</span>`:(p?`<span>+${fmt(p)}</span>`:"")}</button>`).join("")}</div></div>`).join("");
+$("steps").addEventListener("click",e=>{
+  const p=e.target.closest(".pill");if(!p)return;
+  const gid=p.parentElement.dataset.g,g=BYO.find(x=>x.id===gid);
+  if(g.single){sel[gid]=p.dataset.n;p.parentElement.querySelectorAll(".pill").forEach(x=>x.setAttribute("aria-pressed",x===p))}
+  else{const s=sel[gid];s.has(p.dataset.n)?s.delete(p.dataset.n):s.add(p.dataset.n);p.setAttribute("aria-pressed",s.has(p.dataset.n))}
+  renderByo()});
+function byoLines(){
+  const out=[["V.I.A. "+sel.size,VIA[sel.size]],[sel.base,0]];
+  BYO.filter(g=>!g.single).forEach(g=>g.items.forEach(([n,p])=>{if(sel[g.id].has(n))out.push([n,p])}));
+  return out}
+function renderByo(){const l=byoLines();
+  $("sumList").innerHTML=l.map(([n,p])=>`<li><span>${n}</span><span>${p?fmt(p):"incl."}</span></li>`).join("");
+  $("sumTotal").textContent=fmt(l.reduce((a,[,p])=>a+p,0))}
+renderByo();
+$("byoAdd").addEventListener("click",()=>{const l=byoLines();
+  addLine("Build your bowl",`${sel.size} · ${l.slice(1).map(x=>x[0]).join(", ")}`,l.reduce((a,[,p])=>a+p,0))});
+
+function addLine(n,detail,price,extra){cart.push(Object.assign({n,detail,price},extra||{}));renderCart();toast(`${n} added`)}
+function renderCart(){
+  const t=cart.reduce((a,c)=>a+c.price,0);
+  $("barCount").textContent=cart.length?`${cart.length} item${cart.length>1?"s":""} in your order`:"Your order is empty";
+  $("barTotal").textContent=fmt(t);$("cartTotal").textContent=fmt(t);
+  $("lines").innerHTML=cart.length?cart.map((c,i)=>`<div class="line"><div><strong>${c.n}</strong><small>${c.detail}</small><button type="button" data-rm="${i}">Remove</button></div><span>${fmt(c.price)}</span></div>`).join(""):`<p class="empty">Nothing here yet. Pick a bowl to start.</p>`}
+renderCart();
+$("lines").addEventListener("click",e=>{const r=e.target.dataset.rm;if(r!==undefined){cart.splice(+r,1);renderCart()}});
+$("openCart").onclick=()=>{$("drawer").hidden=false};
+$("closeCart").onclick=()=>{$("drawer").hidden=true};
+$("drawer").addEventListener("click",e=>{if(e.target.id==="drawer")$("drawer").hidden=true});
+/* ---------- Coffee & matcha ---------- */
+const SZ={Regular:"8 oz",Large:"12 oz"};
+const GAB="Gabriel Coffee Roasters espresso.";
+const CER="Ceremonial grade Uji & Mie blend matcha.";
+const DRINKS={
+ hot:[
+  {n:"Flat White",d:GAB,p:{Regular:5,Large:6},milk:"hot",shot:1,syr:1,dec:1},
+  {n:"Latte",d:GAB,p:{Regular:5,Large:6},milk:"hot",shot:1,syr:1,dec:1},
+  {n:"Cappuccino",d:GAB,p:{Regular:5,Large:6},milk:"hot",shot:1,syr:1,dec:1},
+  {n:"Long Black",d:GAB,p:{Regular:5,Large:6},milkSide:1,shot:1,syr:1,dec:1},
+  {n:"Mocha",d:"Espresso, chocolate and steamed milk.",p:{Regular:5.5,Large:6.5},milk:"hot",shot:1,dec:1},
+  {n:"Piccolo",d:GAB,p:{Regular:5},milk:"hot",shot:1,dec:1},
+  {n:"Macchiato",d:GAB,p:{Regular:5},milkSide:1,shot:1,dec:1},
+  {n:"Espresso",d:GAB,p:{Regular:4.5},shot:1,dec:1},
+  {n:"Batch Brew",d:"Single origin filter. Ask the barista for today's origin.",p:{Regular:8}},
+  {n:"Affogato",d:"Espresso poured over ice cream.",p:{Regular:8},dec:1},
+  {n:"Coconut Affogato",d:"Espresso poured over coconut ice cream.",p:{Regular:8.5},dec:1}
+ ],
+ iced:[
+  {n:"Iced Latte",d:"Espresso and cold milk over ice.",p:{Regular:8},milk:"cold",shot:1,syr:1,dec:1},
+  {n:"Iced Long Black",d:"Espresso over ice.",p:{Regular:7.5},shot:1,syr:1,dec:1},
+  {n:"Iced Coconut Water Long Black",d:"Espresso over chilled coconut water.",p:{Regular:8.5},shot:1,dec:1},
+  {n:"Cold Brew",d:"Single origin, steeped slow.",p:{Regular:8}},
+  {n:"Iced Coffee",d:"With ice cream and whipped cream.",p:{Regular:10},milk:"cold",shot:1,dec:1},
+  {n:"Iced Mocha",d:"With ice cream and whipped cream.",p:{Regular:11},milk:"cold",shot:1,dec:1}
+ ],
+ matcha:[
+  {n:"Matcha Latte",d:CER,p:{Regular:6.5,Large:7.5},milk:"hot",syr:1},
+  {n:"Dirty Matcha Latte",d:CER+" With a shot of espresso.",p:{Regular:7,Large:8},milk:"hot",shot:1,syr:1},
+  {n:"Iced Matcha Latte",d:CER,p:{Regular:10},milk:"cold",syr:1},
+  {n:"Iced Strawberry Matcha Latte",d:"Matcha poured over housemade strawberry purée.",p:{Regular:12},milk:"cold"},
+  {n:"Iced Dirty Matcha Latte",d:CER+" With a shot of espresso.",p:{Regular:10.5},milk:"cold",shot:1,syr:1}
+ ],
+ thai:[
+  {n:"Thai Milk Tea Latte",d:"Strong Thai tea with milk, over ice.",p:{Regular:7.9},milk:"cold"},
+  {n:"Thai Milk Tea Deluxe",d:"Thai milk tea topped with ice cream and whipped cream.",p:{Regular:9.9},milk:"cold"},
+  {n:"Thai Milk Tea Coconut Swirl",d:"Thai milk tea finished with our vegan coconut soft serve.",p:{Regular:10.9},milk:"cold"},
+  {n:"Thai Milk Tea Affogato",d:"Vanilla ice cream with Thai tea poured over.",p:{Regular:8.9},milk:"cold"},
+  {n:"Thai Lemon Iced Tea (Cha Manao)",d:"Bold Thai black tea, fresh-squeezed lime and a touch of sweetness over ice. Dairy-free.",p:{Regular:7.9}}
+ ],
+ chai:[
+  {n:"Chai Latte",d:"Spiced chai with steamed milk.",p:{Regular:5.5,Large:6.5},milk:"hot",syr:1},
+  {n:"Honey Chai Latte",d:"Chai latte sweetened with organic honey.",p:{Regular:7,Large:8},milk:"hot",syr:1},
+  {n:"Dirty Chai Latte",d:"Chai latte with a shot of espresso.",p:{Regular:6,Large:7},milk:"hot",shot:1,syr:1,dec:1},
+  {n:"Iced Chai Latte",d:"Chai with cold milk over ice.",p:{Regular:9},milk:"cold",syr:1},
+  {n:"Iced Dirty Chai Latte",d:"Iced chai latte with a shot of espresso.",p:{Regular:9.5},milk:"cold",syr:1,dec:1},
+  {n:"Hot Chocolate",d:"Rich chocolate with steamed milk.",p:{Regular:6,Large:7},milk:"hot",syr:1},
+  {n:"Iced Chocolate",d:"With ice cream and whipped cream.",p:{Regular:9},milk:"cold"},
+  {n:"English Breakfast Tea",d:"Leaf tea, milk on the side if you like.",p:{Regular:5.5},milkSide:1},
+  {n:"Earl Grey Tea",d:"Leaf tea, milk on the side if you like.",p:{Regular:5.5},milkSide:1},
+  {n:"Peppermint Tea",d:"Caffeine-free herbal tea.",p:{Regular:5.5}},
+  {n:"Jasmine Green Tea",d:"Fragrant green tea.",p:{Regular:5.5}},
+  {n:"Lemongrass Ginger Tea",d:"Caffeine-free herbal tea.",p:{Regular:5.5}},
+  {n:"Baby Chino",d:"Warm milk froth for little ones.",p:{Regular:3},milk:"hot"}
+ ],
+ smoothie:[
+  {n:"Acai Activate Smoothie",d:"Açaí, blueberry, banana and dates blended with coconut water.",p:{Regular:12.9}},
+  {n:"Reboot Smoothie",d:"Mango, pineapple, banana and passionfruit blended with coconut water.",p:{Regular:12.9}},
+  {n:"Booster Smoothie",d:"Banana, mango, spinach and lime blended with coconut water.",p:{Regular:12.9}},
+  {n:"Energise Smoothie",d:"Strawberries, apple, pineapple and dates blended with coconut water.",p:{Regular:12.9}},
+  {n:"Detox Smoothie",d:"Blueberries, banana, dates and boysenberry blended with coconut water.",p:{Regular:12.9}},
+  {n:"Vitality Smoothie",d:"Strawberry, mango, raspberries and goji berries blended with coconut water.",p:{Regular:12.9}}
+ ],
+ juice:[
+  {n:"Make Your Own Juice",d:"Pick up to three bases, then add greens and a kick if you like. Cold-pressed, no added sugar or syrup.",p:{Regular:12},
+   opts:[{id:"base",label:"Bases (choose 1 to 3)",items:["Apple","Carrot","Cucumber","Orange","Watermelon"],min:1,max:3},
+         {id:"greens",label:"Greens & roots (optional)",items:["Beetroot","Celery","Kale"],min:0,max:1},
+         {id:"kick",label:"Add a kick (optional)",items:["Ginger","Mint","Passionfruit"],min:0,max:1}]},
+  {n:"Golden Orchard Juice",d:"Orange, passionfruit, watermelon and mint. Cold-pressed to order.",p:{Regular:12}},
+  {n:"Verdant Garden Juice",d:"Cucumber, kale, apple, celery and mint. Cold-pressed to order.",p:{Regular:12}},
+  {n:"Scarlet Roots Juice",d:"Beetroot, carrot, ginger, orange and watermelon. Cold-pressed to order.",p:{Regular:12}},
+  {n:"Orange Juice",d:"Cold-pressed oranges.",p:{Regular:12}},
+  {n:"Apple Juice",d:"Cold-pressed apples.",p:{Regular:12}},
+  {n:"Carrot Juice",d:"Cold-pressed carrots.",p:{Regular:12}}
+ ],
+ shake:[
+  {n:"Milkshake",d:"Choose chocolate, caramel, vanilla, strawberry, banana or mango.",p:{Regular:10,Kids:8},milk:"cold",
+   opts:[{id:"flavour",label:"Flavour",items:["Chocolate","Caramel","Vanilla","Strawberry","Banana","Mango"],min:1,max:1}]},
+  {n:"Thickshake",d:"Our milkshake made extra thick. Choose your flavour.",p:{Regular:12,Kids:10},milk:"cold",
+   opts:[{id:"flavour",label:"Flavour",items:["Chocolate","Caramel","Vanilla","Strawberry","Banana","Mango"],min:1,max:1}]},
+  {cut:1},
+  {n:"Wild Berry Smoothie",d:"Mixed berries and honey blended with milk and ice cream.",p:{Regular:12},milk:"cold"},
+  {n:"Strawberry Smoothie",d:"Strawberries and honey blended with milk and ice cream.",p:{Regular:12},milk:"cold"},
+  {n:"Mango Smoothie",d:"Mango and honey blended with milk and ice cream.",p:{Regular:12},milk:"cold"},
+  {n:"Banana Smoothie",d:"Banana, honey and cinnamon blended with milk and ice cream.",p:{Regular:12},milk:"cold"}
+ ]
+};
+const MILK=["Full cream","Skim","Soy","Almond","Oat","Lactose-free"];
+const milkPrice=(type,m)=>["Full cream","Skim"].includes(m)?0:(type==="cold"?1.5:1);
+const cutAt=DRINKS.shake.findIndex(x=>x.cut);
+const SHAKES=DRINKS.shake.slice(0,cutAt),CREAMY=DRINKS.shake.slice(cutAt+1);
+const TEAS=DRINKS.chai.filter(x=>/Tea$/.test(x.n)),CHOC=DRINKS.chai.filter(x=>!/Tea$/.test(x.n));
+const VIEWS={
+ coffee:[{t:"Hot coffee",items:DRINKS.hot},{t:"Iced coffee",items:DRINKS.iced}],
+ matcha:[{items:DRINKS.matcha}],
+ thai:[{items:DRINKS.thai}],
+ chai:[{t:"Chai & chocolate",items:CHOC},{t:"Leaf tea",items:TEAS}],
+ fresh:[{t:"Superfood Smoothies",d:"Fruit and superfood blends made with coconut water.",items:DRINKS.smoothie},
+        {t:"Cold-Pressed Juices",d:"Freshly cold-pressed to order. Real fruits and vegetables, with no added sugar or syrup.",items:DRINKS.juice},
+        {t:"Creamy Smoothies",d:"Rich and creamy fruit smoothies blended with milk and ice cream.",items:CREAMY},
+        {t:"Milkshakes & Thickshakes",d:"Classic shakes, blended until smooth, rich and creamy.",items:SHAKES}]
+};
+let tabNow="coffee",FLAT=[];
+function renderDrinks(){FLAT=[];
+  $("drinkList").innerHTML=VIEWS[tabNow].map(g=>(g.t?`<div class="dgrp"><h3>${g.t}</h3>${g.d?`<p>${g.d}</p>`:""}</div>`:"")+g.items.map(d=>{const i=FLAT.push(d)-1;const pr=Object.values(d.p).map(fmt).join(" / ");
+    return `<button type="button" class="drink" data-i="${i}"><span style="display:flex;align-items:center;gap:12px;min-width:0">${PIC[d.n]?`<img class="dimg" src="${PIC[d.n]}" alt="" loading="lazy">`:""}<span style="min-width:0"><b>${d.n}</b><small>${d.d}</small></span></span><span style="display:flex;align-items:center;gap:10px"><span class="pr">${pr}</span><span class="plus" aria-hidden="true">+</span></span></button>`}).join("")).join("");
+  $("matchaNote").hidden=tabNow!=="matcha";
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.t===tabNow))}
+function setTab(t){tabNow=t;renderDrinks()}
+document.querySelector(".tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(t)setTab(t.dataset.t)});
+document.querySelectorAll(".catnav a").forEach(a=>a.addEventListener("click",()=>{if(a.getAttribute("href")==="#drinks")setTab(a.dataset.tab||"coffee")}));
+renderDrinks();
+
+let cur,ch;
+function groupHTML(id,label,opts,multi){return `<div class="grp"><b>${label}</b><div class="pills" data-sg="${id}" data-multi="${multi?1:0}">${opts.map(([n,p])=>`<button type="button" class="pill" data-n="${n}" aria-pressed="${multi?false:ch[id]===n}">${n}${p?`<span>${id==="size"?fmt(p):"+"+fmt(p)}</span>`:""}</button>`).join("")}</div></div>`}
+$("drinkList").addEventListener("click",e=>{const b=e.target.closest(".drink");if(b)openSheet(FLAT[b.dataset.i])});
+function openSheet(item){
+  cur=item;const sizes=Object.keys(cur.p);
+  ch={size:sizes.includes("Regular")?"Regular":sizes[0],milk:cur.milk||cur.milkSide?"Full cream":null,extras:new Set()};
+  if(cur.milkSide)ch.milk="No milk";
+  let g="";
+  if(sizes.length>1)g+=groupHTML("size","Size",sizes.map(s=>[SZ[s]?s+" · "+SZ[s]:s,cur.p[s]]).map(([n,p],i)=>[n,p]));
+  if(cur.milk)g+=groupHTML("milk","Milk",MILK.map(m=>[m,milkPrice(cur.milk,m)]));
+  if(cur.milkSide)g+=groupHTML("milk","Milk on the side",[["No milk",0],...MILK.map(m=>[m,milkPrice("hot",m)])]);
+  const ex=[];if(cur.shot)ex.push(["Extra shot",.5]);if(cur.dec)ex.push(["Decaf",.5]);if(cur.syr)ex.push(["Vanilla syrup",1],["Hazelnut syrup",1],["Caramel syrup",1]);
+  if(ex.length)g+=groupHTML("extras","Extras",ex,true);
+  ch.o={};(cur.opts||[]).forEach(o=>{ch.o[o.id]=new Set();
+    g+=`<div class="grp"><b>${o.label}</b><div class="pills" data-sg="o-${o.id}">${o.items.map(it=>{const[n,p]=Array.isArray(it)?it:[it,0];return `<button type="button" class="pill" data-n="${n}" aria-pressed="false">${n}${p?`<span>+${fmt(p)}</span>`:""}</button>`}).join("")}</div></div>`});
+  $("sheetTitle").textContent=cur.n;$("sheetDesc").textContent=cur.d;$("sheetGroups").innerHTML=g;
+  if(sizes.length>1){ch.size=sizes.includes("Regular")?"Regular":sizes[0];document.querySelectorAll('[data-sg="size"] .pill').forEach(p=>p.setAttribute("aria-pressed",p.dataset.n.split(" · ")[0]===ch.size))}
+  sheetTotal();$("sheet").hidden=false}
+$("sheetGroups").addEventListener("click",e=>{const p=e.target.closest(".pill");if(!p)return;const box=p.parentElement,id=box.dataset.sg;
+  if(id.startsWith("o-")){const o=cur.opts.find(x=>"o-"+x.id===id),set=ch.o[o.id],n=p.dataset.n;
+    if(set.has(n))set.delete(n);else{if(o.max===1)set.clear();if(set.size<o.max)set.add(n)}
+    box.querySelectorAll(".pill").forEach(x=>x.setAttribute("aria-pressed",set.has(x.dataset.n)));sheetTotal();return}
+  if(box.dataset.multi==="1"){const n=p.dataset.n;
+    if(n.endsWith("syrup")){[...ch.extras].filter(x=>x.endsWith("syrup")&&x!==n).forEach(x=>ch.extras.delete(x))}
+    ch.extras.has(n)?ch.extras.delete(n):ch.extras.add(n);
+    box.querySelectorAll(".pill").forEach(x=>x.setAttribute("aria-pressed",ch.extras.has(x.dataset.n)))}
+  else{ch[id]=id==="size"?p.dataset.n.split(" · ")[0]:p.dataset.n;box.querySelectorAll(".pill").forEach(x=>x.setAttribute("aria-pressed",x===p))}
+  sheetTotal()});
+function drinkPrice(){let t=cur.p[ch.size];if(ch.milk&&ch.milk!=="No milk")t+=milkPrice(cur.milk||"hot",ch.milk);
+  ch.extras.forEach(x=>t+=(x==="Extra shot"||x==="Decaf")?.5:1);
+  (cur.opts||[]).forEach(o=>o.items.forEach(it=>{if(Array.isArray(it)&&ch.o[o.id].has(it[0]))t+=it[1]}));return t}
+function missingOpt(){return (cur.opts||[]).find(o=>ch.o[o.id].size<o.min)}
+function sheetTotal(){const m=missingOpt();$("sheetAdd").disabled=!!m;$("sheetAdd").style.opacity=m?.5:1;
+  $("sheetAdd").textContent=m?`Choose ${m.label.split(" (")[0].toLowerCase()} to continue`:`Add to order · ${fmt(drinkPrice())}`}
+$("sheetAdd").onclick=()=>{if(missingOpt())return;const det=[Object.keys(cur.p).length>1?ch.size:"",...(cur.opts||[]).map(o=>ch.o[o.id].size?(o.id==="extra"?"Extra: ":"")+[...ch.o[o.id]].join(" + "):""),ch.milk&&ch.milk!=="Full cream"&&ch.milk!=="No milk"?ch.milk+" milk":"",...ch.extras].filter(Boolean).join(" · ");
+  addLine(cur.n,det||"As served",drinkPrice(),cur.dessert?{dessert:1}:{});$("sheet").hidden=true};
+$("closeSheet").onclick=()=>{$("sheet").hidden=true};
+$("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")$("sheet").hidden=true});
+$("upsellGo").addEventListener("click",()=>{$("drawer").hidden=true;setTab("matcha")});
+const _render=renderCart;
+renderCart=function(){_render();const hasDrink=cart.some(c=>Object.values(DRINKS).flat().some(d=>d.n===c.n));$("upsell").hidden=!cart.length||hasDrink;
+  const hasDessert=cart.some(c=>c.dessert);$("upsell2").hidden=!cart.length||hasDessert};
+$("upsellGo2").addEventListener("click",()=>{$("drawer").hidden=true});
+
+/* ---------- Desserts ---------- */
+const IMG={"original": "img/basque-original.jpg", "dubai": "img/basque-dubai.jpg", "blueberry": "img/basque-blueberry.jpg", "strawberry": "img/basque-strawberry.jpg", "pistachio": "img/basque-pistachio.jpg", "biscoff": "img/basque-biscoff.jpg", "kinder": "img/basque-kinder.jpg", "oreo": "img/basque-oreo.jpg", "brulee": "img/basque-brulee.jpg", "nutella": "img/basque-nutella.jpg"};
+const BQ=[
+ {k:"dubai",n:"Dubai Chocolate",d:"Toasted kataifi crunch, Nutella and pistachio crème, with rose.",p:15.9,tag:"Most loved"},
+ {k:"pistachio",n:"Pistachio",d:"Pure pistachio crème, crushed pistachios and rose.",p:14.9},
+ {k:"blueberry",n:"Blueberry",d:"Blueberry compote and fresh blueberries.",p:12.9},
+ {k:"strawberry",n:"Strawberries & Cream",d:"Strawberry compote, fresh berries and whipped cream.",p:12.9},
+ {k:"biscoff",n:"Biscoff",d:"Warm Biscoff sauce, crumble and a Biscoff biscuit.",p:12.9},
+ {k:"kinder",n:"Kinder Bueno",d:"Hazelnut cream, milk chocolate and Kinder Bueno.",p:12.9},
+ {k:"oreo",n:"Oreo",d:"Whipped cream, Oreo crumble and an Oreo cookie.",p:12.9},
+ {k:"brulee",n:"Crème Brûlée",d:"Laid on its side and brûléed to order.",p:12.9},
+ {k:"nutella",n:"Nutella",d:"Nutella and a Nutella biscuit.",p:12.9}
+];
+const MORE=[{n:"New York Banana Pudding",d:"Vanilla pudding layered with golden biscuits and fresh banana.",p:14,ph:"Banana pudding"},
+ {n:"Strawberry Fondue Cup",d:"Fresh whole strawberries coated in your choice of one melted sauce.",p:13,from:1,ph:"Strawberry fondue",
+  sheet:{n:"Strawberry Fondue Cup",d:"Fresh whole strawberries coated in your choice of one melted sauce.",p:{Small:13,Large:17},dessert:1,
+   opts:[{id:"sauce",label:"Sauce",items:["Pistachio","Nutella","Biscoff","Chocolate (Italy)","Bueno"],min:1,max:1},
+         {id:"extra",label:"Extra sauce (optional)",items:[["Pistachio",3],["Nutella",2],["Biscoff",2],["Chocolate (Italy)",2.5],["Bueno",2.5]],min:0,max:5}]}},
+ {n:"Brooklyn Brownie NYC Style Cookie",d:"Thick, fudgy brownie cookie with a chocolate freckle on top.",p:7.9,ph:"NYC cookie"},
+ {n:"Manhattan Monster NYC Style Cookie",d:"Thick, crunchy cookie loaded with Oreo and M&M's.",p:7.9,ph:"NYC cookie"},
+ {n:"New Yorker NYC Style Cookie",d:"Triple chocolate cookie with a gooey peanut butter centre and a pretzel on top.",p:7.9,ph:"NYC cookie"},
+ {n:"Penn Street Pistachio NYC Style Cookie",d:"Pistachio-filled cookie with white chocolate chunks and crushed pistachios.",p:7.9,ph:"NYC cookie"}];
+$("bqOriginal").innerHTML=`<img src="${IMG.original}" alt="A slice of Original Basque cheesecake with a dark caramelised top"><div><span class="bq-tag" style="display:inline-block;margin-bottom:8px">The classic</span><h3>Original</h3><p>Our signature, deeply caramelised Basque. Just the cheesecake, nothing on top.</p><div class="bq-row" style="justify-content:flex-start;gap:16px"><span>9.9</span><button type="button" class="bq-add" data-add="Original Basque|9.9">Add slice</button></div></div>`;
+$("bqGrid").innerHTML=BQ.map(b=>`<article class="bq"><img src="${IMG[b.k]}" alt="${b.n} Basque cheesecake slice" loading="lazy"><div class="bq-body">${b.tag?`<span class="bq-tag">${b.tag}</span>`:""}<h4>${b.n}</h4><p>${b.d}</p><div class="bq-row"><span>${fmt(b.p)}</span><button type="button" class="bq-add" data-add="${b.n} Basque|${b.p}">Add</button></div></div></article>`).join("");
+$("moreDesserts").innerHTML=MORE.map((b,i)=>`<article class="bq">${PIC[b.n]?`<img src="${PIC[b.n]}" alt="${b.n}" loading="lazy">`:`<div class="ph2">${b.ph}</div>`}<div class="bq-body"><h4>${b.n}</h4><p>${b.d}</p><div class="bq-row"><span>${b.from?"from ":""}${fmt(b.p)}</span><button type="button" class="bq-add" ${b.sheet?`data-sheet="${i}"`:`data-add="${b.n}|${b.p}"`}>${b.sheet?"Choose":"Add"}</button></div></div></article>`).join("");
+$("desserts").addEventListener("click",e=>{const a=e.target.closest(".bq-add");if(!a)return;if(a.dataset.sheet){openSheet(MORE[a.dataset.sheet].sheet);return}const[n,p]=a.dataset.add.split("|");
+  cart.push({n,detail:n.includes("Basque")?"Per slice":n.includes("Cookie")?"Single cookie":"Single cup",price:+p,dessert:1});renderCart();toast(`${n} added`)});
+renderCart();
+
+let tt;function toast(m){const el=$("toast");el.textContent=m;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,1600)}
+</script>
+</body>
+</html>
