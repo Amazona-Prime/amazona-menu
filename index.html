@@ -156,6 +156,10 @@ section.block{padding-block:40px}
 .line{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
 .line small{display:block;color:var(--muted);font-size:12px}
 .line button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:12px;padding:0;margin-top:4px}
+.line>span{text-align:right;white-space:nowrap}.line>span small{text-align:right}
+.lq{display:flex;align-items:center;gap:14px;margin-top:8px}
+.lq .qs{border-left:1px solid var(--chip-fg);border-radius:999px}
+.lq .qs button{text-decoration:none;color:inherit;margin:0;font-size:16px;padding:0}
 .empty{color:var(--muted)}
 .close{align-self:flex-end;background:none;border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:6px 12px;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:13px;z-index:40}
@@ -528,14 +532,20 @@ $("byoAdd").addEventListener("click",()=>{const l=byoLines();
   addLine("Build your bowl",`${sel.size} · ${l.slice(1).map(([n,,q])=>qlabel(n,q)).join(", ")}`,l.reduce((a,[,p])=>a+p,0),
     {sku:SKU.VIA[sel.size],mods:l.slice(1).map(([n,,q])=>q>1?{name:SQN[n]||n,quantity:q}:SQN[n]||n)})});
 
-function addLine(n,detail,price,extra){cart.push(Object.assign({n,detail,price},extra||{}));renderCart();toast(`${n} added`)}
+// price is per item; qty is how many of that exact item (same size and options). Adding the same thing again adds one more.
+const LQMAX=20,lq=c=>c.qty||1,lineTotal=c=>c.price*lq(c),cartTotal=()=>cart.reduce((a,c)=>a+lineTotal(c),0);
+const same=(a,b)=>a.n===b.n&&a.detail===b.detail&&a.sku===b.sku&&Math.abs(a.price-b.price)<.001&&JSON.stringify(a.mods||[])===JSON.stringify(b.mods||[]);
+function pushLine(o){const hit=cart.find(c=>same(c,o));if(hit)hit.qty=Math.min(LQMAX,lq(hit)+lq(o));else cart.push(Object.assign({},o,{qty:lq(o)}));return hit?lq(hit):lq(o)}
+function addLine(n,detail,price,extra){const q=pushLine(Object.assign({n,detail,price},extra||{}));renderCart();toast(q>1?`${n} ×${q} in your order`:`${n} added`)}
 function renderCart(){
-  const t=cart.reduce((a,c)=>a+c.price,0);
-  $("barCount").textContent=cart.length?`${cart.length} item${cart.length>1?"s":""} in your order`:"Your order is empty";
+  const t=cartTotal(),items=cart.reduce((a,c)=>a+lq(c),0);
+  $("barCount").textContent=items?`${items} item${items>1?"s":""} in your order`:"Your order is empty";
   $("barTotal").textContent=fmt(t);$("cartTotal").textContent=fmt(t);
-  $("lines").innerHTML=cart.length?cart.map((c,i)=>`<div class="line"><div><strong>${c.n}</strong><small>${c.detail}</small><button type="button" data-rm="${i}">Remove</button></div><span>${fmt(c.price)}</span></div>`).join(""):`<p class="empty">Nothing here yet. Pick a bowl to start.</p>`}
+  $("lines").innerHTML=cart.length?cart.map((c,i)=>`<div class="line"><div><strong>${c.n}</strong><small>${c.detail}</small><div class="lq"><span class="qs"><button type="button" data-lq="-1" data-i="${i}" aria-label="One less ${c.n}">−</button><b aria-live="polite">${lq(c)}</b><button type="button" data-lq="1" data-i="${i}" aria-label="One more ${c.n}"${lq(c)>=LQMAX?" disabled":""}>+</button></span><button type="button" data-rm="${i}">Remove</button></div></div><span>${fmt(lineTotal(c))}${lq(c)>1?`<small>${fmt(c.price)} each</small>`:""}</span></div>`).join(""):`<p class="empty">Nothing here yet. Pick a bowl to start.</p>`}
 renderCart();
-$("lines").addEventListener("click",e=>{const r=e.target.dataset.rm;if(r!==undefined){cart.splice(+r,1);renderCart()}});
+$("lines").addEventListener("click",e=>{const r=e.target.dataset.rm;if(r!==undefined){cart.splice(+r,1);renderCart();return}
+  const b=e.target.closest("[data-lq]");if(!b)return;const c=cart[+b.dataset.i],v=lq(c)+(+b.dataset.lq);
+  if(v<1)cart.splice(+b.dataset.i,1);else c.qty=Math.min(LQMAX,v);renderCart()});
 $("openCart").onclick=()=>{$("drawer").hidden=false};
 $("closeCart").onclick=()=>{$("drawer").hidden=true};
 $("drawer").addEventListener("click",e=>{if(e.target.id==="drawer")$("drawer").hidden=true});
@@ -729,7 +739,7 @@ $("bqOriginal").innerHTML=`<img src="${IMG.original}" alt="A slice of Original B
 $("bqGrid").innerHTML=BQ.map(b=>`<article class="bq"><img src="${IMG[b.k]}" alt="${b.n} Basque cheesecake slice" loading="lazy"><div class="bq-body">${b.tag?`<span class="bq-tag">${b.tag}</span>`:""}<h4>${b.n}</h4><p>${b.d}</p><div class="bq-row"><span>${fmt(b.p)}</span><button type="button" class="bq-add" data-add="${b.n} Basque|${b.p}">Add</button></div></div></article>`).join("");
 $("moreDesserts").innerHTML=MORE.map((b,i)=>`<article class="bq">${PIC[b.n]?`<img src="${PIC[b.n]}" alt="${b.n}" loading="lazy">`:`<div class="ph2">${b.ph}</div>`}<div class="bq-body"><h4>${b.n}</h4><p>${b.d}</p><div class="bq-row"><span>${b.from?"from ":""}${fmt(b.p)}</span><button type="button" class="bq-add" ${b.sheet?`data-sheet="${i}"`:`data-add="${b.n}|${b.p}"`}>${b.sheet?"Choose":"Add"}</button></div></div></article>`).join("");
 $("desserts").addEventListener("click",e=>{const a=e.target.closest(".bq-add");if(!a)return;if(a.dataset.sheet){openSheet(MORE[a.dataset.sheet].sheet);return}const[n,p]=a.dataset.add.split("|");const dk=n==="Original Basque"?"BQ:Original":n.endsWith(" Basque")?"BQ:"+n.slice(0,-7):n;
-  cart.push({n,detail:n.includes("Basque")?"Per slice":n.includes("Cookie")?"Single cookie":"Single cup",price:+p,dessert:1,sku:DMAP[dk]&&DMAP[dk].sku.Regular});renderCart();toast(`${n} added`)});
+  addLine(n,n.includes("Basque")?"Per slice":n.includes("Cookie")?"Single cookie":"Single cup",+p,{dessert:1,sku:DMAP[dk]&&DMAP[dk].sku.Regular})});
 renderCart();
 
 /* ---------- Direct checkout (Square payment link via our Worker) ---------- */
@@ -756,16 +766,16 @@ $("pickup").addEventListener("submit",async e=>{e.preventDefault();
   if($("pkName").value.trim().length<2)return err("Please add a name for the order.");
   const btn=$("pkPay");btn.disabled=true;btn.textContent="Opening secure checkout…";
   payKey=payKey||(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)+"-"+Math.random().toString(36).slice(2));
-  const body={idempotency_key:payKey,expected_total_cents:Math.round(cart.reduce((a,c)=>a+c.price,0)*100),
+  const body={idempotency_key:payKey,expected_total_cents:Math.round(cartTotal()*100),
     pickup:Object.assign({name:$("pkName").value.trim(),phone:$("pkPhone").value.trim()},$("pkTime").value?{time:$("pkTime").value}:{}),
-    lines:cart.map(c=>({sku:c.sku,quantity:1,modifiers:(c.mods||[]).map(x=>typeof x==="string"?{name:x}:x)})),
+    lines:cart.map(c=>({sku:c.sku,quantity:lq(c),modifiers:(c.mods||[]).map(x=>typeof x==="string"?{name:x}:x)})),
     attribution:window.AMZ_ATTR||{}};
   try{const r=await fetch(CHECKOUT_API.replace(/\/+$/,"")+"/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
     const d=await r.json();
     if(r.ok&&d.url){window.AMZ_SAVE&&AMZ_SAVE();location.href=d.url;return}
     if(d.error==="PRICE_CHANGED"&&d.quote&&d.quote.lines&&d.quote.lines.length===cart.length){
       d.quote.lines.forEach((q,i)=>{cart[i].price=q.unit_cents/100});renderCart();$("checkoutBtn").hidden=true;$("pickup").hidden=false;
-      payKey=null;err("Our prices changed since you added these. Your order now totals "+fmt(cart.reduce((a,c)=>a+c.price,0))+". Tap pay to continue.");btn.disabled=false;btn.textContent="Pay securely with Square";return}
+      payKey=null;err("Our prices changed since you added these. Your order now totals "+fmt(cartTotal())+". Tap pay to continue.");btn.disabled=false;btn.textContent="Pay securely with Square";return}
     payKey=null;err(d.message||"Checkout is unavailable right now. Please try again or order at the counter.")}
   catch(x){payKey=null;err("We couldn't reach checkout. Check your connection and try again.")}
   btn.disabled=false;btn.textContent="Pay securely with Square"});

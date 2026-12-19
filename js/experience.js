@@ -307,14 +307,14 @@
   /* ------------------------------------------------------------ order again */
   window.AMZ_SAVE = function () {
     if (!cart.length) return;
-    store.set("amz-last", { at: Date.now(), lines: cart.map(c => ({ n: c.n, detail: c.detail, price: c.price, sku: c.sku, mods: c.mods, dessert: c.dessert })) });
+    store.set("amz-last", { at: Date.now(), lines: cart.map(c => ({ n: c.n, detail: c.detail, price: c.price, qty: c.qty || 1, sku: c.sku, mods: c.mods, dessert: c.dessert })) });
   };
   function orderAgain() {
     const last = store.get("amz-last"); if (!last || !last.lines || !last.lines.length || cart.length) return;
     const label = last.lines.slice(0, 2).map(l => l.n).join(" + ") + (last.lines.length > 2 ? ` +${last.lines.length - 2}` : "");
-    const total = last.lines.reduce((a, l) => a + l.price, 0);
+    const total = last.lines.reduce((a, l) => a + l.price * (l.qty || 1), 0);
     $("menu").insertAdjacentHTML("beforebegin", `<div class="wrap again" id="again"><div class="again-card"><div><span class="eyebrow">Order again</span><b>${esc(label)}</b><small>Your last order · ${fmt(total)}</small></div><button class="btn" id="againAdd" type="button" style="background:var(--accent);color:var(--accent-fg)">Add to order</button></div></div>`);
-    $("againAdd").onclick = () => { last.lines.forEach(l => cart.push(Object.assign({}, l))); renderCart(); $("again").remove(); $("drawer").hidden = false; };
+    $("againAdd").onclick = () => { last.lines.forEach(l => pushLine(l)); renderCart(); $("again").remove(); $("drawer").hidden = false; };
   }
   orderAgain();
 
@@ -328,7 +328,7 @@
     const plain = cart.findIndex(c => BOWL_NAMES.has(c.n) && !(c.mods || []).some(m => (typeof m === "string" ? m : m.name) === "Nutella") && !/Nutella/.test(c.n + c.detail));
     const hasDrink = cart.some(c => !BOWL_NAMES.has(c.n) && !c.dessert);
     const hasDessert = cart.some(c => c.dessert);
-    if (plain >= 0) html = `<span><b>Most added on bowls:</b> a Nutella drizzle</span><button type="button" data-up="nutella" data-i="${plain}">Add +2</button>`;
+    if (plain >= 0) html = `<span><b>Most added on bowls:</b> a Nutella drizzle${(cart[plain].qty || 1) > 1 ? ` on all ${cart[plain].qty}` : ""}</span><button type="button" data-up="nutella" data-i="${plain}">Add +${fmt(2 * (cart[plain].qty || 1))}</button>`;
     else if (cart.length && !hasDrink) html = `<span><b>Pairs with açaí:</b> Iced Strawberry Matcha</span><button type="button" data-up="matcha">Add 12</button>`;
     else if (cart.length && !hasDessert) html = `<span><b>For later:</b> Original Basque slice</span><button type="button" data-up="basque">Add 9.9</button>`;
     box.innerHTML = html; box.hidden = !html;
@@ -342,7 +342,7 @@
     } else if (b.dataset.up === "matcha") {
       const m = DMAP["Iced Strawberry Matcha Latte"]; addLine("Iced Strawberry Matcha Latte", "As served", 12, m ? { sku: m.sku.Regular, mods: [] } : {});
     } else if (b.dataset.up === "basque") {
-      cart.push({ n: "Original Basque", detail: "Per slice", price: 9.9, dessert: 1, sku: DMAP["BQ:Original"] && DMAP["BQ:Original"].sku.Regular }); renderCart();
+      pushLine({ n: "Original Basque", detail: "Per slice", price: 9.9, dessert: 1, sku: DMAP["BQ:Original"] && DMAP["BQ:Original"].sku.Regular }); renderCart();
     }
   });
   const _rc = renderCart;
