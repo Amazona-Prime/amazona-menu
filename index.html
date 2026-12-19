@@ -121,6 +121,9 @@ section.block{padding-block:40px}
 .summary .total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(247,241,232,.25);padding-top:12px;margin-bottom:14px}
 .summary .total b{font-family:var(--display);font-size:28px;font-variant-numeric:tabular-nums}
 .summary .btn{width:100%}
+.pickup{display:grid;gap:6px}.pickup h3{margin:4px 0;font-size:15px}
+.pickup label{font-size:12px;opacity:.75}.pickup input{font:inherit;padding:11px 12px;border-radius:10px;border:1px solid currentColor;background:transparent;color:inherit}
+.pk-err{margin:0;font-size:13px;color:#D93A3A}.pk-back{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;justify-self:center}
 
 /* Visit */
 .visit{background:var(--surface);border-top:1px solid var(--line)}
@@ -371,8 +374,16 @@ section[id]{scroll-margin-top:70px}
     <div class="upsell" id="upsell" hidden><span>Add an iced matcha or coffee to your bowl?</span><a href="#drinks" id="upsellGo">See drinks</a></div>
     <div class="upsell" id="upsell2" hidden><span>Finish with a slice of Basque cheesecake, from 9.9</span><a href="#desserts" id="upsellGo2">See desserts</a></div>
     <div class="line" style="border:0"><strong>Total AUD</strong><strong id="cartTotal" style="font-variant-numeric:tabular-nums">0</strong></div>
-    <a class="btn" style="background:var(--accent);color:var(--accent-fg)" href="https://www.amazona.com.au/s/order" target="_blank" rel="noopener">Continue to checkout</a>
-    <p class="empty" style="font-size:12px;margin:0">Checkout opens our secure Square ordering page. Add the same items there, then choose your pickup time and pay.</p>
+    <a class="btn" id="checkoutBtn" style="background:var(--accent);color:var(--accent-fg)" href="https://www.amazona.com.au/s/order" target="_blank" rel="noopener">Continue to checkout</a>
+    <form id="pickup" class="pickup" hidden novalidate>
+      <h3>Pickup at AMAZONA Gordon</h3>
+      <label for="pkName">Name for the order</label><input id="pkName" autocomplete="given-name" required maxlength="60">
+      <label for="pkPhone">Mobile (we'll text if anything changes)</label><input id="pkPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16">
+      <p class="pk-err" id="pkErr" role="alert" hidden></p>
+      <button class="btn" id="pkPay" type="submit" style="background:var(--accent);color:var(--accent-fg);width:100%">Pay securely with Square</button>
+      <button class="pk-back" id="pkBack" type="button">Back to order</button>
+    </form>
+    <p class="empty" id="checkoutNote" style="font-size:12px;margin:0">Checkout opens our secure Square ordering page. Add the same items there, then choose your pickup time and pay.</p>
   </div>
 </div>
 
@@ -393,6 +404,11 @@ const BOWLS=[
  {n:"Warrior Protein+",tag:"Post-workout",d:"Plant protein, peanut butter and cacao nibs.",p:{Classic:19.95,Power:21.95,Ultimate:23.95}}
 ];
 const VIA={Starter:11.95,Classic:13.95,Power:15.95,Ultimate:17.95};
+/* Direct checkout: items are sent by SKU and options by name, so this page does not depend on Square IDs.
+   Leave CHECKOUT_API empty to keep the old "order on Square Online" button. */
+const CHECKOUT_API="";
+const SKU={"Amazona's Signature": {"Starter": "AMZ-ACA-011-01", "Classic": "AMZ-ACA-011-02", "Power": "AMZ-ACA-011-03", "Ultimate": "AMZ-ACA-011-04"}, "Dubai Chocolate": {"Starter": "AMZ-ACA-015-01", "Classic": "AMZ-ACA-015-02", "Power": "AMZ-ACA-015-03", "Ultimate": "AMZ-ACA-015-04"}, "Zeus": {"Starter": "AMZ-ACA-031-01", "Classic": "AMZ-ACA-031-02", "Power": "AMZ-ACA-031-03", "Ultimate": "AMZ-ACA-031-04"}, "Pistachio Lover": {"Starter": "AMZ-ACA-023-01", "Classic": "AMZ-ACA-023-02", "Power": "AMZ-ACA-023-03", "Ultimate": "AMZ-ACA-023-04"}, "Biscoff Lover": {"Starter": "AMZ-ACA-013-01", "Classic": "AMZ-ACA-013-02", "Power": "AMZ-ACA-013-03", "Ultimate": "AMZ-ACA-013-04"}, "Kinder Bueno Lover": {"Starter": "AMZ-ACA-017-01", "Classic": "AMZ-ACA-017-02", "Power": "AMZ-ACA-017-03", "Ultimate": "AMZ-ACA-017-04"}, "Nutella Lover": {"Starter": "AMZ-ACA-018-01", "Classic": "AMZ-ACA-018-02", "Power": "AMZ-ACA-018-03", "Ultimate": "AMZ-ACA-018-04"}, "PB & J": {"Starter": "AMZ-ACA-020-01", "Classic": "AMZ-ACA-020-02", "Power": "AMZ-ACA-020-03", "Ultimate": "AMZ-ACA-020-04"}, "Warrior Protein+": {"Classic": "AMZ-ACA-009-01", "Power": "AMZ-ACA-009-02", "Ultimate": "AMZ-ACA-009-03"}, "VIA": {"Starter": "AMZ-ACA-029-01", "Classic": "AMZ-ACA-029-02", "Power": "AMZ-ACA-029-03", "Ultimate": "AMZ-ACA-029-04"}};
+const SQN={"Organic açaí":"Organic pure Acai soft serve","Açaí & vegan coconut twist":"Twist (Organic pure Acai & Vegan Coconut soft serve)","Vegan coconut":"Vegan Coconut soft serve","Granola (Amazon Power)":"Granola (AMAZON POWER)","Crushed pistachios":"Pistachios (Crushed)","Crushed macadamia":"Macadamia (Crushed)","Crushed almonds":"Almonds (Crushed)","Organic honey":"Honey (Organic)","Italian chocolate":"Chocolate (Italy)","Raspberry & chia jam":"Raspberries & Organic Chia Jam","Pistachio kataifi":"Pistachio Kataifi (Dubai chocolate Filling)","Organic goji berries":"Goji Berries (Organic)","3-mix quinoa":"3 Mix Quinoa","Organic dates":"Dates (Organic)","Organic figs":"Figs (Organic)","Plant protein powder":"Protein Powder (Plant-Based)"};
 const BYO=[
  {id:"base",t:"Soft serve base",hint:"Choose one.",single:true,items:[["Organic açaí",0],["Açaí & vegan coconut twist",0],["Vegan coconut",0]]},
  {id:"size",t:"Size",hint:"Classic 8 oz · Power 12 oz · Ultimate 16 oz.",single:true,items:Object.entries(VIA)},
@@ -426,7 +442,7 @@ $("grid").addEventListener("click",e=>{
   const opt=e.target.closest(".opt");
   if(opt){card.dataset.size=opt.dataset.k;card.querySelectorAll(".opt").forEach(o=>o.setAttribute("aria-pressed",o===opt));
     card.querySelector(".add").textContent=`Add ${opt.dataset.k} · ${fmt(b.p[opt.dataset.k])}`;return}
-  if(e.target.closest(".add")){const k=card.dataset.size;addLine(b.n,k,b.p[k])}
+  if(e.target.closest(".add")){const k=card.dataset.size;addLine(b.n,k,b.p[k],{sku:SKU[b.n]&&SKU[b.n][k]})}
 });
 
 const sel={base:"Organic açaí",size:"Power"};BYO.forEach(g=>{if(!g.single)sel[g.id]=new Set()});
@@ -447,7 +463,8 @@ function renderByo(){const l=byoLines();
   $("sumTotal").textContent=fmt(l.reduce((a,[,p])=>a+p,0))}
 renderByo();
 $("byoAdd").addEventListener("click",()=>{const l=byoLines();
-  addLine("Build your bowl",`${sel.size} · ${l.slice(1).map(x=>x[0]).join(", ")}`,l.reduce((a,[,p])=>a+p,0))});
+  addLine("Build your bowl",`${sel.size} · ${l.slice(1).map(x=>x[0]).join(", ")}`,l.reduce((a,[,p])=>a+p,0),
+    {sku:SKU.VIA[sel.size],mods:l.slice(1).map(([n])=>SQN[n]||n)})});
 
 function addLine(n,detail,price,extra){cart.push(Object.assign({n,detail,price},extra||{}));renderCart();toast(`${n} added`)}
 function renderCart(){
@@ -644,6 +661,33 @@ $("bqGrid").innerHTML=BQ.map(b=>`<article class="bq"><img src="${IMG[b.k]}" alt=
 $("moreDesserts").innerHTML=MORE.map((b,i)=>`<article class="bq">${PIC[b.n]?`<img src="${PIC[b.n]}" alt="${b.n}" loading="lazy">`:`<div class="ph2">${b.ph}</div>`}<div class="bq-body"><h4>${b.n}</h4><p>${b.d}</p><div class="bq-row"><span>${b.from?"from ":""}${fmt(b.p)}</span><button type="button" class="bq-add" ${b.sheet?`data-sheet="${i}"`:`data-add="${b.n}|${b.p}"`}>${b.sheet?"Choose":"Add"}</button></div></div></article>`).join("");
 $("desserts").addEventListener("click",e=>{const a=e.target.closest(".bq-add");if(!a)return;if(a.dataset.sheet){openSheet(MORE[a.dataset.sheet].sheet);return}const[n,p]=a.dataset.add.split("|");
   cart.push({n,detail:n.includes("Basque")?"Per slice":n.includes("Cookie")?"Single cookie":"Single cup",price:+p,dessert:1});renderCart();toast(`${n} added`)});
+renderCart();
+
+/* ---------- Direct checkout (Square payment link via our Worker) ---------- */
+const direct=()=>!!CHECKOUT_API&&cart.length>0&&cart.every(c=>c.sku);
+let payKey=null;
+const _render2=renderCart;
+renderCart=function(){_render2();payKey=null;if(!CHECKOUT_API)return;
+  $("pickup").hidden=true;$("checkoutBtn").hidden=false;
+  $("checkoutNote").textContent=direct()?"You'll pay on Square's secure page. No need to add anything again.":
+    cart.length?"Drinks and desserts are joining direct checkout soon. For now this order continues on our Square ordering page.":""};
+$("checkoutBtn").addEventListener("click",e=>{if(!direct())return;e.preventDefault();
+  $("checkoutBtn").hidden=true;$("pickup").hidden=false;$("pkErr").hidden=true;$("pkName").focus()});
+$("pkBack").onclick=()=>{$("pickup").hidden=true;$("checkoutBtn").hidden=false};
+$("pickup").addEventListener("submit",async e=>{e.preventDefault();
+  const err=m=>{$("pkErr").textContent=m;$("pkErr").hidden=false};$("pkErr").hidden=true;
+  if($("pkName").value.trim().length<2)return err("Please add a name for the order.");
+  const btn=$("pkPay");btn.disabled=true;btn.textContent="Opening secure checkout…";
+  payKey=payKey||(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)+"-"+Math.random().toString(36).slice(2));
+  const body={idempotency_key:payKey,expected_total_cents:Math.round(cart.reduce((a,c)=>a+c.price,0)*100),
+    pickup:{name:$("pkName").value.trim(),phone:$("pkPhone").value.trim()},
+    lines:cart.map(c=>({sku:c.sku,quantity:1,modifiers:(c.mods||[]).map(name=>({name}))}))};
+  try{const r=await fetch(CHECKOUT_API.replace(/\/+$/,"")+"/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    const d=await r.json();
+    if(r.ok&&d.url){location.href=d.url;return}
+    payKey=null;err(d.message||"Checkout is unavailable right now. Please try again or order at the counter.")}
+  catch(x){payKey=null;err("We couldn't reach checkout. Check your connection and try again.")}
+  btn.disabled=false;btn.textContent="Pay securely with Square"});
 renderCart();
 
 let tt;function toast(m){const el=$("toast");el.textContent=m;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,1600)}

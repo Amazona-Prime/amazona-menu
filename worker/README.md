@@ -49,6 +49,7 @@ Open **https://amazona-prime.github.io/amazona-menu/checkout-test.html**
 1. Paste the Worker URL and click **Check connection**. You should see `"square": "ok"`.
 2. Enter the ADMIN_KEY and click **Copy test bowl into Sandbox**. You only do this once.
 3. Click **Check price with Square**. You should see `"total": "14.95"`.
+   - Copying the menu into Sandbox adds all 10 bowls, so you can test any bowl by SKU.
 4. Click **Create Sandbox checkout**, then open the link.
    - Pay with Square's Sandbox test card. No money is charged.
 5. Check the Sandbox Seller Dashboard (Sandbox tab → **Open** next to the test account) and confirm the order appears with a **Pickup** for the name you entered.
@@ -56,6 +57,20 @@ Open **https://amazona-prime.github.io/amazona-menu/checkout-test.html**
 Send Claude a screenshot of the result. Don't include the token.
 
 ---
+
+## How the menu site talks to the Worker (POS-independent)
+The site sends **an SKU per item** (e.g. `AMZ-ACA-015-02`) and **option names** (e.g. `Pistachio Sauce`), not Square IDs.
+When AMAZONA moves to a new POS, only `worker.js` needs to be rewritten. The menu page and the cart stay the same.
+
+```json
+{ "lines": [ { "sku": "AMZ-ACA-029-01", "quantity": 1, "modifiers": [ { "name": "Twist (Organic pure Acai & Vegan Coconut soft serve)" }, { "name": "Pistachio Sauce" } ] } ],
+  "pickup": { "name": "Jan", "phone": "0400000000" }, "expected_total_cents": 1495, "idempotency_key": "…" }
+```
+
+- Single-choice lists that aren't selected are filled in automatically. Preparation becomes **Takeaway (With Lid)** for pickup, and the soft serve base uses Square's default.
+- **Live on the menu now:** all 9 Signature bowls plus Build Your Bowl, every size and all 60 options. Their prices were checked against Square on 19 Dec 2026 and every one matched.
+- **Turning it on:** set `CHECKOUT_API` in `index.html` to the Worker URL. While it is empty, the menu works the same as before.
+- **Drinks and desserts:** not yet. A cart that contains them goes to Square Online as before.
 
 ## Production test-case data (verified from Square on 1 Dec 2026)
 
@@ -93,4 +108,4 @@ Location: AMAZONA Gordon `LDBQA6RWNF29Q`
 | `Could not reach the Worker` | Wrong URL, or a site not on the allowed list is calling | Check the URL |
 
 ## Tests (for developers)
-The Worker was tested offline with a mocked Square that uses real data from the AMAZONA catalogue. 18 cases passed, including the price, sold-out options, a store that doesn't carry an item, a price mismatch, hours, a 401, CORS, the seed step and the webhook signature.
+The Worker was tested offline with a mocked Square that uses real data from the AMAZONA catalogue. 24 cases passed (including SKUs, option names and automatic takeaway), including the price, sold-out options, a store that doesn't carry an item, a price mismatch, hours, a 401, CORS, the seed step and the webhook signature.

@@ -34,39 +34,10 @@ const LAST_ORDER_MIN = 20 * 60 + 45; // 20:45, 15 min before 21:00 close
 const PREP_MINUTES = 10;
 const MAX_LINES = 20, MAX_QTY = 20, MAX_MODS = 30;
 
-/* Production catalogue snapshot for the proof of concept (V.I.A. bowl).
+/* Production catalogue snapshot (1 Dec–19 Dec 2026): the 10 current açaí bowls and their option lists.
    Used only (a) to seed the Sandbox and (b) to translate production IDs to
    Sandbox IDs by name. In production the live catalogue is always the truth. */
-const SNAPSHOT = {
-  items: [{
-    id: 'JVNXCTQV6VXGDRP6NHLS5CII', name: 'V.I.A. – Original AÇAÍ Bowl (New)',
-    variations: [
-      { id: '4TC6HQ5XXCG57YDEPT5N4W34', name: 'Starter', cents: 1195 },
-      { id: 'QCGHRTLYWGD564ZOX556Y524', name: 'Classic', cents: 1395 },
-      { id: 'NG7IC3WZYDL4UJZO5U2JVOU7', name: 'Power', cents: 1595 },
-      { id: 'DODDDNIONFNMRGYIMSCLOCJA', name: 'Ultimate', cents: 1795 },
-    ],
-    modifierLists: ['T7KRWAKQZ45N7CUTPDVVAAMM', 'TAAAW7Z2WDHAP2U7OAV6KUC3', 'EGSAFQHLUVNAVDX2FN3OUBLI', 'JRRR5I6E4OUWGVWFAA7C2N3C'],
-  }],
-  modifierLists: [
-    { id: 'T7KRWAKQZ45N7CUTPDVVAAMM', name: 'Choose A Soft Serve Base', single: true, mods: [
-      { id: 'BQGEVAOWT4WTFUSB47DV64UO', name: 'Organic pure Acai soft serve', cents: 0 },
-      { id: 'HSUBHH6WLA5GZ7KAYBP76ATU', name: 'Twist (Organic pure Acai & Vegan Coconut soft serve)', cents: 0 },
-      { id: 'YYMXUASJEEF7RO4FSKBREKYR', name: 'Vegan Coconut soft serve', cents: 0 } ] },
-    { id: 'TAAAW7Z2WDHAP2U7OAV6KUC3', name: 'Preparation Choice', single: true, mods: [
-      { id: 'KKOIHNQV37MWURYY2PPFBAT2', name: 'Dine-in', cents: 0 },
-      { id: 'YD4PJXR7QDVUY6FIJCNR5KGF', name: 'Takeaway (With Lid)', cents: 0 },
-      { id: 'KCX2K6QUUXK26BUV7H4OHHGE', name: 'Takeaway (No Lid)', cents: 0 } ] },
-    { id: 'EGSAFQHLUVNAVDX2FN3OUBLI', name: '1. Drizzles & Spreads (Extras & Add-Ons)', single: false, mods: [
-      { id: 'HDYNFB4EFKXGF3JF2LTMSKHZ', name: 'Pistachio Sauce', cents: 300 },
-      { id: 'B6OW2B74K57ABZCNNOI7W3ES', name: 'Nutella', cents: 200 },
-      { id: 'WR2T45SENLVNC3CTSXWNAYX7', name: 'Biscoff', cents: 200 } ] },
-    { id: 'JRRR5I6E4OUWGVWFAA7C2N3C', name: '3. Fresh Fruit (Extras & Add-Ons)', single: false, mods: [
-      { id: '5PAH5MAM72Z56NHJAE47HWZL', name: 'Banana', cents: 200 },
-      { id: '7VCBQNDN6NVFR53DDEYTWVLO', name: 'Strawberries', cents: 200 },
-      { id: 'NQ4UCYTWAV3BXOOEX6JOWFKM', name: 'Blueberries', cents: 200 } ] },
-  ],
-};
+const SNAPSHOT = {"items":[{"id":"JGAXHIEPXYUYBNWF4C52OUQX","name":"Amazona Warrior Protein+ (New)","variations":[{"id":"BCCTIYP2SUKFQHL2IAX3CTZZ","name":"Classic","sku":"AMZ-ACA-009-01","cents":1995},{"id":"7GYB3CCULT7GU4UMR33LIM7M","name":"Power","sku":"AMZ-ACA-009-02","cents":2195},{"id":"XYD4JGYHFUZKKHHT4A4PXYPD","name":"Ultimate","sku":"AMZ-ACA-009-03","cents":2395}],"modifierLists":["EGSAFQHLUVNAVDX2FN3OUBLI","IF2Q2SP4DJEMLYG6X7PUKCC5","2N27BAT3CP2L5JWXX6GN4HHL","QSZWEPSDHADOBI2XQHQWD5KG","AIFJUBOEERDVSGTA2G4MLC3N","RKRIW35CQRXV3P6CAR6ZTQKV","TOKHHJ3JVRMU264FCTWKATEV","TAAAW7Z2WDHAP2U7OAV6KUC3","T7KRWAKQZ45N7CUTPDVVAAMM","IASV7N55LYZ2JBQP5IEVAGSQ","JRRR5I6E4OUWGVWFAA7C2N3C","2V5AQAZ3TYORMIM7A5TPIFDX","RCB3XMO2JEB2NWERTCF6BFGE","JMAKXBNOP3775DIYY2WXW7V4"]},{"id":"XQU673NC35J5RNANTHAEUC2S","name":"Amazona's Signature (New)","variations":[{"id":"KOT5FKV5BHHPJ5UYVTVWO7BN","name":"Starter","sku":"AMZ-ACA-011-01","cents":1595},{"id":"HVNCBHJIK5JTGRDBFOBER3E6","name":"Classic","sku":"AMZ-ACA-011-02","cents":1795},{"id":"ZWGID2T6E6C2MWLAKYTPF4AY","name":"Power","sku":"AMZ-ACA-011-03","cents":1995},{"id":"6H56IT7HAKEYAC6IP2ATV7BF","name":"Ultimate","sku":"AMZ-ACA-011-04","cents":2195}],"modifierLists":["EGSAFQHLUVNAVDX2FN3OUBLI","IF2Q2SP4DJEMLYG6X7PUKCC5","2N27BAT3CP2L5JWXX6GN4HHL","QSZWEPSDHADOBI2XQHQWD5KG","AIFJUBOEERDVSGTA2G4MLC3N","RKRIW35CQRXV3P6CAR6ZTQKV","BH6OKJABZ5RQQTHVYGPLSRLN","TAAAW7Z2WDHAP2U7OAV6KUC3","T7KRWAKQZ45N7CUTPDVVAAMM","IASV7N55LYZ2JBQP5IEVAGSQ","JRRR5I6E4OUWGVWFAA7C2N3C","2V5AQAZ3TYORMIM7A5TPIFDX","RCB3XMO2JEB2NWERTCF6BFGE","JMAKXBNOP3775DIYY2WXW7V4"]},{"id":"CI3UASDXOOVXUPJUTHDHCOPS","name":"Biscoff Lover (New)","variations":[{"id":"JX5EW42X42PX7TX4XZP2HXSO","name":"Starter","sku":"AMZ-ACA-013-01","cents":1395},{"id":"5M3FNHWDOGTFGX727V73GKM3","name":"Classic","sku":"AMZ-ACA-013-02","cents":1595},{"id":"AUZX5JDCS56DXADKAU4KBCYT","name":"Power","sku":"AMZ-ACA-013-03","cents":1795},{"id":"QG2KWIVCU433UVWQQVNBTNHF","name":"Ultimate","sku":"AMZ-ACA-013-04","cents":1995}],"modifierLists":["EGSAFQHLUVNAVDX2FN3OUBLI","IF2Q2SP4DJEMLYG6X7PUKCC5","2N27BAT3CP2L5JWXX6GN4HHL","QSZWEPSDHADOBI2XQHQWD5KG","AIFJUBOEERDVSGTA2G4MLC3N","RKRIW35CQRXV3P6CAR6ZTQKV","GD3MU5EH2X3CNC74W5ZKNM7Y","TAAAW7Z2WDHAP2U7OAV6KUC3","T7KRWAKQZ45N7CUTPDVVAAMM","IASV7N55LYZ2JBQP5IEVAGSQ","JRRR5I6E4OUWGVWFAA7C2N3C","2V5AQAZ3TYORMIM7A5TPIFDX","RCB3XMO2JEB2NWERTCF6BFGE","JMAKXBNOP3775DIYY2WXW7V4"]},{"id":"3E3ZF5UFIFKL6XA4IQBRQ67Y","name":"Dubai Chocolate (New)","variations":[{"id":"LJJRJMJJTNLZFPYWAX2LV4GN","name":"Starter","sku":"AMZ-ACA-015-01","cents":1695},{"id":"VIDIBTVDC2ID6BGV27WRHQ7F","name":"Classic","sku":"AMZ-ACA-015-02","cents":1895},{"id":"HRC4EMAZOIQCFNGLQUCN2WPE","name":"Power","sku":"AMZ-ACA-015-03","cents":2095},{"id":"2ADVRJKX3DP24FH3EJSHBFO7","name":"Ultimate","sku":"AMZ-ACA-015-04","cents":2295}],"modifierLists":["EGSAFQHLUVNAVDX2FN3OUBLI","IF2Q2SP4DJEMLYG6X7PUKCC5","2N27BAT3CP2L5JWXX6GN4HHL","QSZWEPSDHADOBI2XQHQWD5KG","AIFJUBOEERDVSGTA2G4MLC3N","RKRIW35CQRXV3P6CAR6ZTQKV","TAAAW7Z2WDHAP2U7OAV6KUC3","T7KRWAKQZ45N7CUTPDVVAAMM","IASV7N55LYZ2JBQP5IEVAGSQ","JRRR5I6E4OUWGVWFAA7C2N3C","2V5AQAZ3TYORMIM7A5TPIFDX","RCB3XMO2JEB2NWERTCF6BFGE","JMAKXBNOP3775DIYY2WXW7V4","AFY4YLKC6L52L3USWPYT6XGS"]},{"id":"QVDIK325PXXQBWL25DGTIQHG","name":"Kinder Bueno Lover (New)","variations":[{"id":"GPQMU4VR7QP2FQ3K7I6JEMFW","name":"Starter","sku":"AMZ-ACA-017-01","cents":1495},{"id":"53GYV53MEDJBGY4BDDNHLK5N","name":"Classic","sku":"AMZ-ACA-017-02","cents":1695},{"id":"4AKIVLQ53EXWVDAQDITG5H3B","name":"Power","sku":"AMZ-ACA-017-03","cents":1895},{"id":"CQFNTT4Q64YQHQOKAOO4DTSK","name":"Ultimate","sku":"AMZ-ACA-017-04","cents":2095}],"modifierLists":["EGSAFQHLUVNAVDX2FN3OUBLI","IF2Q2SP4DJEMLYG6X7PUKCC5","2N27BAT3CP2L5JWXX6GN4HHL","QSZWEPSDHADOBI2XQHQWD5KG","AIFJUBOEERDVSGTA2G4MLC3N","RKRIW35CQRXV3P6CAR6ZTQKV","ACIZZM4NQEWDNFWQZ6SVKKWS","TAAAW7Z2WDHAP2U7OAV6KUC3","T7KRWAKQZ45N7CUTPDVVAAMM","IASV7N55LYZ2JBQP5IEVAGSQ","JRRR5I6E4OUWGVWFAA7C2N3C","2V5AQAZ3TYORMIM7A5TPIFDX","RCB3XMO2JEB2NWERTCF6BFGE","JMAKXBNOP3775DIYY2WXW7V4"]},{"id":"QUOSZFDOKBAIHREVTMRMK7FP","name":"Nutella Lover (New)","variations":[{"id":"OZZLLV2EUJYVRIXASM3ZYM3C","name":"Starter","sku":"AMZ-ACA-018-01","cents":1495},{"id":"GJ6NMZ3ULLAWHXNBG752REUU","name":"Classic","sku":"AMZ-ACA-018-02","cents":1695},{"id":"DGFKN4GUBVIVZUZ6PIQSGXRU","name":"Power","sku":"AMZ-ACA-018-03","cents":1895},{"id":"CIEVGS5LOZV7Z3WUB4ILYHYR","name":"Ultimate","sku":"AMZ-ACA-018-04","cents":2095}],"modifierLists":["EGSAFQHLUVNAVDX2FN3OUBLI","IF2Q2SP4DJEMLYG6X7PUKCC5","2N27BAT3CP2L5JWXX6GN4HHL","QSZWEPSDHADOBI2XQHQWD5KG","AIFJUBOEERDVSGTA2G4MLC3N","RKRIW35CQRXV3P6CAR6ZTQKV","ISATZQ2WDTFDS7RHQ2TVAHR4","TAAAW7Z2WDHAP2U7OAV6KUC3","T7KRWAKQZ45N7CUTPDVVAAMM","IASV7N55LYZ2JBQP5IEVAGSQ","JRRR5I6E4OUWGVWFAA7C2N3C","2V5AQAZ3TYORMIM7A5TPIFDX","RCB3XMO2JEB2NWERTCF6BFGE","JMAKXBNOP3775DIYY2WXW7V4"]},{"id":"F467EMJGPM7UPYD4W6TWB6GF","name":"PB & J (New)","variations":[{"id":"GABNIUW26QVVDBMTP7LGJK5B","name":"Starter","sku":"AMZ-ACA-020-01","cents":1495},{"id":"ORXBLIWRSSB26GOIJHWIPVFE","name":"Classic","sku":"AMZ-ACA-020-02","cents":1695},{"id":"ZY7TQ2PMJ4YZDFY6SACDHB6X","name":"Power","sku":"AMZ-ACA-020-03","cents":1895},{"id":"J4VLOFO5JJMZA6HY76GKKBW7","name":"Ultimate","sku":"AMZ-ACA-020-04","cents":2095}],"modifierLists":["TAAAW7Z2WDHAP2U7OAV6KUC3","T7KRWAKQZ45N7CUTPDVVAAMM","EGSAFQHLUVNAVDX2FN3OUBLI","IASV7N55LYZ2JBQP5IEVAGSQ","JRRR5I6E4OUWGVWFAA7C2N3C","2V5AQAZ3TYORMIM7A5TPIFDX","IF2Q2SP4DJEMLYG6X7PUKCC5","2N27BAT3CP2L5JWXX6GN4HHL","QSZWEPSDHADOBI2XQHQWD5KG","AIFJUBOEERDVSGTA2G4MLC3N","RKRIW35CQRXV3P6CAR6ZTQKV","RCB3XMO2JEB2NWERTCF6BFGE","UQWGOXGVBPM6SO6OMPTSJH7M"]},{"id":"DXOMKOYLLBV5W6EVUSF24PQ7","name":"Pistachio Lover (New)","variations":[{"id":"WYVMHXNHHRDGYNMQAFC4FNKW","name":"Starter","sku":"AMZ-ACA-023-01","cents":1495},{"id":"OTFVGJ23PT6AEXS5GQTSORRC","name":"Classic","sku":"AMZ-ACA-023-02","cents":1695},{"id":"WNKREYYLG5JBSXQMGSR3RIUA","name":"Power","sku":"AMZ-ACA-023-03","cents":1895},{"id":"4HCUELWU522PTKQPILL4W7JL","name":"Ultimate","sku":"AMZ-ACA-023-04","cents":2095}],"modifierLists":["EGSAFQHLUVNAVDX2FN3OUBLI","IF2Q2SP4DJEMLYG6X7PUKCC5","2N27BAT3CP2L5JWXX6GN4HHL","QSZWEPSDHADOBI2XQHQWD5KG","AIFJUBOEERDVSGTA2G4MLC3N","RKRIW35CQRXV3P6CAR6ZTQKV","UDJEAVEABMZF3YGLPFRS5K2F","TAAAW7Z2WDHAP2U7OAV6KUC3","T7KRWAKQZ45N7CUTPDVVAAMM","IASV7N55LYZ2JBQP5IEVAGSQ","JRRR5I6E4OUWGVWFAA7C2N3C","2V5AQAZ3TYORMIM7A5TPIFDX","RCB3XMO2JEB2NWERTCF6BFGE","JMAKXBNOP3775DIYY2WXW7V4"]},{"id":"JVNXCTQV6VXGDRP6NHLS5CII","name":"V.I.A. – Original AÇAÍ Bowl (New)","variations":[{"id":"4TC6HQ5XXCG57YDEPT5N4W34","name":"Starter","sku":"AMZ-ACA-029-01","cents":1195},{"id":"QCGHRTLYWGD564ZOX556Y524","name":"Classic","sku":"AMZ-ACA-029-02","cents":1395},{"id":"NG7IC3WZYDL4UJZO5U2JVOU7","name":"Power","sku":"AMZ-ACA-029-03","cents":1595},{"id":"DODDDNIONFNMRGYIMSCLOCJA","name":"Ultimate","sku":"AMZ-ACA-029-04","cents":1795}],"modifierLists":["EGSAFQHLUVNAVDX2FN3OUBLI","IF2Q2SP4DJEMLYG6X7PUKCC5","2N27BAT3CP2L5JWXX6GN4HHL","QSZWEPSDHADOBI2XQHQWD5KG","AIFJUBOEERDVSGTA2G4MLC3N","RKRIW35CQRXV3P6CAR6ZTQKV","N6C63UW3VYBMXXGUKJS567IB","TAAAW7Z2WDHAP2U7OAV6KUC3","T7KRWAKQZ45N7CUTPDVVAAMM","IASV7N55LYZ2JBQP5IEVAGSQ","JRRR5I6E4OUWGVWFAA7C2N3C","2V5AQAZ3TYORMIM7A5TPIFDX","RCB3XMO2JEB2NWERTCF6BFGE","JMAKXBNOP3775DIYY2WXW7V4"]},{"id":"S5JFT25DAA5TSLCGTEDFBAAW","name":"Zeus (New)","variations":[{"id":"KOGMTZUUJXADI62A3KN7IPQZ","name":"Starter","sku":"AMZ-ACA-031-01","cents":1795},{"id":"2OKIXON5UXICAV7GEUAGBEZ2","name":"Classic","sku":"AMZ-ACA-031-02","cents":1995},{"id":"JPH7C2I5C3ITGYPR2CWETAZP","name":"Power","sku":"AMZ-ACA-031-03","cents":2195},{"id":"XURIZ4UKLSUFOSRKT2R7O3PP","name":"Ultimate","sku":"AMZ-ACA-031-04","cents":2395}],"modifierLists":["EGSAFQHLUVNAVDX2FN3OUBLI","IF2Q2SP4DJEMLYG6X7PUKCC5","2N27BAT3CP2L5JWXX6GN4HHL","QSZWEPSDHADOBI2XQHQWD5KG","AIFJUBOEERDVSGTA2G4MLC3N","RKRIW35CQRXV3P6CAR6ZTQKV","CSA4WF42XYRPAVXPZHBA74I4","TAAAW7Z2WDHAP2U7OAV6KUC3","T7KRWAKQZ45N7CUTPDVVAAMM","IASV7N55LYZ2JBQP5IEVAGSQ","JRRR5I6E4OUWGVWFAA7C2N3C","2V5AQAZ3TYORMIM7A5TPIFDX","RCB3XMO2JEB2NWERTCF6BFGE","JMAKXBNOP3775DIYY2WXW7V4"]}],"modifierLists":[{"id":"2N27BAT3CP2L5JWXX6GN4HHL","name":"6. Nut (Crushed) (Extras & Add-Ons)","single":false,"mods":[{"id":"OEFNJCDUXFZJWIMNBIMEVITQ","name":"Pistachios (Crushed)","cents":300},{"id":"BMQ4PFGPNJXUIZKG2YC6GC72","name":"Macadamia (Crushed)","cents":300},{"id":"3PI7D34AORIIL5KTWWUNG3Y6","name":"Almonds (Crushed)","cents":250}]},{"id":"2V5AQAZ3TYORMIM7A5TPIFDX","name":"4. Dried Fruit (Extras & Add-Ons)","single":false,"mods":[{"id":"CTYTCO7FZYPTP73T3FXDMC46","name":"Dates (Organic)","cents":200},{"id":"XHVYWI4YNAVHMKBFT33XIZWT","name":"Figs (Organic)","cents":200}]},{"id":"ACIZZM4NQEWDNFWQZ6SVKKWS","name":"Custom Remove - Kinder Bueno Lover","single":false,"mods":[{"id":"YULSGDXCEN4A7UEAYDP76TJ7","name":"❌ No Strawberries","cents":0},{"id":"6B4PV5UKPUFV7USQAIABXYNR","name":"❌ No Banana","cents":0},{"id":"TUQSCQFJ77GJYA5ASMBHAYDF","name":"❌ No Granola","cents":0},{"id":"SCCL2S6MR3RRA2NUW3KVSYGH","name":"❌ No Bueno Sauce","cents":0},{"id":"GWPDD75TVKXWM6HZKDRIH6HG","name":"❌ No Kinder Bueno Stick","cents":0}]},{"id":"AFY4YLKC6L52L3USWPYT6XGS","name":"Custom Remove - Dubai Chocolate","single":false,"mods":[{"id":"USKM67K3EAGOKJTMTTKB7SQ7","name":"❌ No Strawberries","cents":0},{"id":"XPY7UD7R4NV2TP3KECTSQBCM","name":"❌ No Banana","cents":0},{"id":"MAYBZTUT5XAYBHJKVY4RITLG","name":"❌ No Granola","cents":0},{"id":"KN44PNDJGRI4P6D2Q2OYXBWA","name":"❌ No Dates (Organic)","cents":0},{"id":"K6MNEA66LVWKBLD4347HEK2P","name":"❌ No Chocolate Bar","cents":0},{"id":"PFNPNNPH5BGDP222ZOK27FTI","name":"❌ No Pistachio Kataifi","cents":0},{"id":"3EKAO5YHNKQSHDN4O3NKKD5L","name":"❌ No Pistachio Sauce","cents":0},{"id":"YD2D7A6OQAI5PAVXVVSNENUE","name":"❌ No Pistachio Nuts","cents":0},{"id":"5WAIR5I7PSKU5ORYPEJWLEVX","name":"❌ No Rose Petals","cents":0}]},{"id":"AIFJUBOEERDVSGTA2G4MLC3N","name":"8. Extras+ Fun (Extras & Add-Ons)","single":false,"mods":[{"id":"NJ3G4YOWM5KLGY5IYAWGLZLB","name":"Brownie Bites","cents":200},{"id":"X2VTKIBCR4NZVK4R3ZWUZNLI","name":"Chocolate Mini Bar","cents":100},{"id":"QG4DHZ3BNVKC6R64WBRRLESQ","name":"Kinder Bueno Stick","cents":200},{"id":"UBIUIJZAZHRYRK45ZW6QSSM5","name":"Nutella Biscuit","cents":150},{"id":"YEWP7LXAKVBWEGRLUC4M7UAC","name":"Biscoff Biscuit","cents":100},{"id":"II2K6T5HGQX4NN2CK4MPCTET","name":"Oreo Cookie","cents":100},{"id":"NST4LG4KKXX64XNCJQTHFJ6A","name":"Choc Chip mini Cookies","cents":100},{"id":"B2PVWAXIBL2RREKMJBKALGWW","name":"Biscoff Crumbs","cents":100},{"id":"5C7H356BSTVBZV2MXP2IIFF4","name":"Oreo Crumbs","cents":100},{"id":"GYN5DVR2DCIAYECPERE3ENBO","name":"Mochi","cents":200},{"id":"XRIXAOVHBX3YSLKJCFUKLGTE","name":"Marshmallows","cents":200},{"id":"GHCN2BU4LKUUVUHA54K55J53","name":"Rose Petals","cents":50}]},{"id":"BH6OKJABZ5RQQTHVYGPLSRLN","name":"Custom Remove - Amazona’s Signature","single":false,"mods":[{"id":"ACDPWLU3D5MQYGU4HQ53VZMK","name":"❌ No Strawberries","cents":0},{"id":"UXPAGA2V3ZLE4YNZKFBPOWQP","name":"❌ No Banana","cents":0},{"id":"6IPE3BLZKCSDPMDVXKDOHXIO","name":"❌ No Granola","cents":0},{"id":"5INTYLFZ4HTGUNTGHJBELI2W","name":"❌ No Coconut Milk Ice Cream","cents":0},{"id":"3UH4NO5422DL7NFLYWAFNU22","name":"❌ No Peanut Butter","cents":0},{"id":"EN3ZDUUBDWBKBI4JBFVFI4KE","name":"❌ No Coconut Shreds","cents":0},{"id":"BVHTSZTND63Z5JIM3FVWJY2B","name":"❌ No Chia Seeds","cents":0}]},{"id":"CSA4WF42XYRPAVXPZHBA74I4","name":"Custom Remove - Zeus","single":false,"mods":[{"id":"5AB6UTSTTXFR5DX4NU7APZAD","name":"❌ No Strawberries","cents":0},{"id":"BESJWB6VZ5FHYQRAEDTEXN7A","name":"❌ No Banana","cents":0},{"id":"GRXMAROJI5CF65B3SVIDJFBD","name":"❌ No Granola","cents":0},{"id":"RYU5S52IHCPBE6VBJTVEWHJ2","name":"❌ No Kiwi","cents":0},{"id":"YBPQK4HHSAVGMHVEGSOTYFBB","name":"❌ No Passionfruit","cents":0},{"id":"T7WZMF5GXEHSOSHQXPMV7XU5","name":"❌ No Passionfruit Pulp","cents":0},{"id":"NKO5NRPAXPNRNCI2FYX5NAVP","name":"❌ No Honey (Organic)","cents":0},{"id":"UYIGG42LR5QOZYPWRDZ5KZQS","name":"❌ No Coconut Shreds","cents":0},{"id":"LCYP4J6Z6HOZN4UVPYNDUHE6","name":"❌ No Goji Berries (Organic)","cents":0},{"id":"KKA34JOF2YTUHZCKZLULXN75","name":"❌ No 3 Mix Quinao","cents":0},{"id":"UTMYTBRNE4OJL4HN3VB6W47C","name":"❌ No Chia Seeds","cents":0},{"id":"UFOUKBGABPTMQJKRDS2OZWXZ","name":"❌ No Golden Flaxseeds","cents":0}]},{"id":"EGSAFQHLUVNAVDX2FN3OUBLI","name":"1. Drizzles & Spreads (Extras & Add-Ons)","single":false,"mods":[{"id":"HDYNFB4EFKXGF3JF2LTMSKHZ","name":"Pistachio Sauce","cents":300},{"id":"VQYPASL7CUA7JJDJRMBINMEG","name":"Honey (Organic)","cents":250},{"id":"B6OW2B74K57ABZCNNOI7W3ES","name":"Nutella","cents":200},{"id":"WR2T45SENLVNC3CTSXWNAYX7","name":"Biscoff","cents":200},{"id":"PKY7PC2EMOZSWUECV3E5JMQJ","name":"Bueno","cents":250},{"id":"MYZTBLQPEPDQHJ2VC6W2YPLW","name":"Chocolate (Italy)","cents":250},{"id":"YX6JJDHYPOEDYCUKCQRQWXUR","name":"Passionfruit Pulp","cents":200},{"id":"D24RY3ZKLGCKIF27NPSTY5MV","name":"Condensed Milk","cents":200},{"id":"KWKTDW7KS7L4KAHXMSQKB3OA","name":"Raspberries & Organic Chia Jam","cents":250}]},{"id":"GD3MU5EH2X3CNC74W5ZKNM7Y","name":"Custom Remove - Biscoff Lover","single":false,"mods":[{"id":"BEO54PJOD5LRIM5FZZP4W7ZP","name":"❌ No Strawberries","cents":0},{"id":"Z7MTNWLKQEVDFCGOLFEIFDXC","name":"❌ No Banana","cents":0},{"id":"CNYB3Z4QOBHMUU2LY6VESH5S","name":"❌ No Granola","cents":0},{"id":"X6FBQEI2J7XHJIB223O7UZKW","name":"❌ No Biscoff Sauce","cents":0},{"id":"BOHP6J3D2BHEHDTZXZHJI7KB","name":"❌ No Biscoff Crumbs","cents":0},{"id":"YOJGSKSTEGYGOEAFMAZGCNCZ","name":"❌ No Biscoff Biscuit","cents":0}]},{"id":"IASV7N55LYZ2JBQP5IEVAGSQ","name":"2. Dairy-Free Nut Butters (Extras & Add-Ons)","single":false,"mods":[{"id":"6ER7IVSMWYX5EDOLJ2M7WRFR","name":"Peanut Butter","cents":200},{"id":"QIWL63LKZLQTJE33IOZ6K7L6","name":"Almond Butter","cents":300}]},{"id":"IF2Q2SP4DJEMLYG6X7PUKCC5","name":"5. Superfood (Extras & Add-Ons)","single":false,"mods":[{"id":"QKHPY4XKZJHT3MEXFPMBEBFF","name":"Cacao nibs","cents":100},{"id":"XT7YKJW7FN6N6AIE5ZVSMDDA","name":"Chia Seeds","cents":100},{"id":"HWAQOKVNFNXLABLUYRTZSZBX","name":"Goji Berries (Organic)","cents":100},{"id":"DCLNZSNYXTQ23UN5TEO3LEWH","name":"3 Mix Quinoa","cents":100},{"id":"XYYIFVBTIVD6DT3WX6KZY7HJ","name":"Golden Flaxseeds","cents":100},{"id":"NYKI2BE6CKOKGKUNIGPZIH2D","name":"Shredded Coconut","cents":100}]},{"id":"ISATZQ2WDTFDS7RHQ2TVAHR4","name":"Custom Remove - Nutella Lover","single":false,"mods":[{"id":"B4IKZ63DPV7SLXPZSRGV57MJ","name":"❌ No Strawberries","cents":0},{"id":"7FT2A7CYBK6OM4LNNYHIK5NM","name":"❌ No Banana","cents":0},{"id":"C6VXD335B2G4ZD7D4GLUGJXC","name":"❌ No Granola","cents":0},{"id":"PO5WA7LHVLE7JKTJJWA67O6X","name":"❌ No Nutella Sauce","cents":0},{"id":"IWT7LLNMMS6X2B5GZMPUBNC2","name":"❌ No Nutella Biscuit","cents":0},{"id":"GTPAKNXCSUG2IYB5EGHB22NN","name":"❌ No Coconut Shreds","cents":0}]},{"id":"JMAKXBNOP3775DIYY2WXW7V4","name":"11. Yoghurt (Extras & Add-Ons)","single":false,"mods":[{"id":"TQSCI3T7TSCIGH4SQBXW2OPW","name":"Greek yoghurt","cents":250},{"id":"ETMOU3RX4FHY45BIFA2VSPQE","name":"Coconut yoghurt","cents":300}]},{"id":"JRRR5I6E4OUWGVWFAA7C2N3C","name":"3. Fresh Fruit (Extras & Add-Ons)","single":false,"mods":[{"id":"5PAH5MAM72Z56NHJAE47HWZL","name":"Banana","cents":200},{"id":"7VCBQNDN6NVFR53DDEYTWVLO","name":"Strawberries","cents":200},{"id":"NQ4UCYTWAV3BXOOEX6JOWFKM","name":"Blueberries","cents":200},{"id":"ZUUBVOEN6CIIZAG3KR2IT76Y","name":"Raspberries","cents":200},{"id":"RMPR5I6GKFBWUR6XANKYJI5V","name":"Kiwi","cents":200},{"id":"L2NEK624MEHQSE4XUVPB54NA","name":"Apple","cents":200},{"id":"XCPBFSSUXJAPPUPC4X6E2KKW","name":"Passionfruit","cents":200}]},{"id":"N6C63UW3VYBMXXGUKJS567IB","name":"Custom Remove - The O.G.","single":false,"mods":[{"id":"2YLRCOYSRECVFJOKGRTB5UVM","name":"❌No Strawberries","cents":0},{"id":"K2CQO2BKNTEXRZV46XB5H4XJ","name":"❌No Banana","cents":0},{"id":"ROJU6MAUWF4BYOXCFAIGEFEZ","name":"❌No Granola","cents":0}]},{"id":"QSZWEPSDHADOBI2XQHQWD5KG","name":"7. Granola (Extras & Add-Ons)","single":false,"mods":[{"id":"AK5CTGAZZIGMOV6J5C5LHKEG","name":"Granola (AMAZON POWER)","cents":200},{"id":"W3CN34O6MZVQNBBFUI2VXIIF","name":"Gluten-Free Granola","cents":250},{"id":"STEFYPKUETL7Z3RQGHKPWGDR","name":"Supergrains Granola","cents":250},{"id":"I5NXPAJIEJKGQUPS4555XHSY","name":"Paleo Probiotic Granola","cents":300},{"id":"6XDCBGEAPQCOG7DK4MXJYMTT","name":"Keto Granola","cents":300}]},{"id":"RCB3XMO2JEB2NWERTCF6BFGE","name":"10. Protein Powder (Extras & Add-Ons)","single":false,"mods":[{"id":"6J5DLRDMI5VDAJK66HKNVRYK","name":"Protein Powder (Plant-Based)","cents":400}]},{"id":"RKRIW35CQRXV3P6CAR6ZTQKV","name":"9. AMAZONA Specials (Extras & Add-Ons)","single":false,"mods":[{"id":"TVXK6BMBGHU2KQZH2IWTGXON","name":"Pistachio Kataifi (Dubai chocolate Filling)","cents":300},{"id":"M7THPHZGG4JI2H2WNJ2PO3JM","name":"Coconut Milk Ice Cream","cents":300},{"id":"TZ36MTLB7PEZD2KWHIONNQZL","name":"Thai Milk Tea Ice Cream","cents":300},{"id":"AN5PMRF7CQ3TNOKLUBMOWMIM","name":"Mango Ice Cream","cents":300}]},{"id":"T7KRWAKQZ45N7CUTPDVVAAMM","name":"Choose A Soft Serve Base","single":true,"mods":[{"id":"BQGEVAOWT4WTFUSB47DV64UO","name":"Organic pure Acai soft serve","cents":0,"def":true},{"id":"HSUBHH6WLA5GZ7KAYBP76ATU","name":"Twist (Organic pure Acai & Vegan Coconut soft serve)","cents":0},{"id":"YYMXUASJEEF7RO4FSKBREKYR","name":"Vegan Coconut soft serve","cents":0}]},{"id":"TAAAW7Z2WDHAP2U7OAV6KUC3","name":"Preparation Choice","single":true,"mods":[{"id":"KKOIHNQV37MWURYY2PPFBAT2","name":"Dine-in","cents":0,"def":true},{"id":"YD4PJXR7QDVUY6FIJCNR5KGF","name":"Takeaway (With Lid)","cents":0},{"id":"KCX2K6QUUXK26BUV7H4OHHGE","name":"Takeaway (No Lid)","cents":0}]},{"id":"TOKHHJ3JVRMU264FCTWKATEV","name":"Custom Remove - Amazona Warrior Protein+","single":false,"mods":[{"id":"GD3NHIIZFJBONEQJQS5VFRQJ","name":"❌ No Strawberries","cents":0},{"id":"5BRTRINEHL2FD5HQKQHDVEG2","name":"❌ No Banana","cents":0},{"id":"TQZEFRVI3J7MD5CJDM3IKO37","name":"❌ No Granola","cents":0},{"id":"LV6TJZZOOZAX3CF3KNWPKOWR","name":"❌ No Protein Powder","cents":0},{"id":"XVNSYZJBZOBBMIAC3VIOBQIW","name":"❌ No Greek Yogurt","cents":0},{"id":"BW5WDIIC4VKXI2N3SCFD45CW","name":"❌ No Peanut Butter","cents":0},{"id":"BZH7NYNPR2US6G2MGDAIIRLX","name":"❌ No Cacao Nibs","cents":0}]},{"id":"UDJEAVEABMZF3YGLPFRS5K2F","name":"Custom Remove - Pistachio Lover","single":false,"mods":[{"id":"NX64E33EZU4DFVY4HNO6TXDN","name":"❌ No Strawberries","cents":0},{"id":"FQJD5M5AGCFOEDV5ZYBOJGOI","name":"❌ No Banana","cents":0},{"id":"JOSEI62NU7BTN3OJNMSO4SB7","name":"❌ No Granola","cents":0},{"id":"S2U6HFBUHI6SL5A7MZUS3IKM","name":"❌ No Pistachio Sauce","cents":0},{"id":"XS4SNIVXBOL2OEOEHV6YKH5V","name":"❌ No Pistachio Nuts","cents":0},{"id":"TFHI6INOOIYLSCWESUX5VGDW","name":"❌ No Rose Petals","cents":0}]},{"id":"UQWGOXGVBPM6SO6OMPTSJH7M","name":"Custom Remove - PB&J","single":false,"mods":[{"id":"2IJKNNHVQ57MGUATNZHE4CND","name":"❌ No Strawberries","cents":0},{"id":"HRK7DXY3XHKG4RBKYNHOXSLN","name":"❌ No Banana","cents":0},{"id":"VBLLP6BTB2G6STDNRJ36USTG","name":"❌ No Granola","cents":0},{"id":"3LOPONUAPHHRYPF7L5RGO2SA","name":"❌ No Peanut Butter","cents":0},{"id":"WAFPIWIJAR5MCUUF4Y4FQNG4","name":"❌ No Raspberries & Organic Chia Jam (homemade)","cents":0}]}]};
 
 /* ---------------------------------------------------------------- helpers */
 
@@ -113,6 +84,9 @@ function corsHeaders(req, env) {
 }
 
 const ID_RE = /^[A-Z0-9#]{4,64}$/;
+const SKU_RE = /^[A-Z0-9][A-Z0-9-]{2,39}$/;
+const norm = s => String(s || '').normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
+const PICKUP_PREP = 'takeaway (with lid)'; // default for "Preparation Choice" on pickup orders
 const cents = m => (m && Number.isInteger(m.amount)) ? m.amount : 0;
 const dollars = c => (c / 100).toFixed(2);
 
@@ -172,16 +146,21 @@ function parseCart(body) {
   if (body.lines.length > MAX_LINES) throw new HttpError(400, 'CART_TOO_BIG', `At most ${MAX_LINES} lines per order`);
   return body.lines.map((l, i) => {
     const qty = Number(l.quantity || 1);
-    if (!ID_RE.test(String(l.variation_id || ''))) throw new HttpError(400, 'BAD_LINE', `Line ${i + 1}: missing variation_id`);
+    const sku = l.sku ? String(l.sku).trim().toUpperCase() : null;
+    if (sku && !SKU_RE.test(sku)) throw new HttpError(400, 'BAD_LINE', `Line ${i + 1}: bad SKU`);
+    if (!sku && !ID_RE.test(String(l.variation_id || ''))) throw new HttpError(400, 'BAD_LINE', `Line ${i + 1}: missing sku or variation_id`);
     if (!Number.isInteger(qty) || qty < 1 || qty > MAX_QTY) throw new HttpError(400, 'BAD_QTY', `Line ${i + 1}: quantity must be 1–${MAX_QTY}`);
-    const mods = (l.modifiers || []).map(m => typeof m === 'string' ? { id: m, quantity: 1 } : { id: m.id, quantity: Number(m.quantity || 1) });
+    // An option is an ID string, {id, quantity} or {name, quantity}. Names make the site POS-independent.
+    const mods = (l.modifiers || []).map(m => typeof m === 'string' ? { id: m, quantity: 1 }
+      : { id: m.id, name: m.name != null ? String(m.name).slice(0, 80) : undefined, quantity: Number(m.quantity || 1) });
     if (mods.length > MAX_MODS) throw new HttpError(400, 'BAD_LINE', `Line ${i + 1}: too many options`);
     for (const m of mods) {
-      if (!ID_RE.test(String(m.id || ''))) throw new HttpError(400, 'BAD_MODIFIER', `Line ${i + 1}: bad option id`);
+      if (m.id != null && !ID_RE.test(String(m.id))) throw new HttpError(400, 'BAD_MODIFIER', `Line ${i + 1}: bad option id`);
+      if (m.id == null && !(m.name && m.name.trim())) throw new HttpError(400, 'BAD_MODIFIER', `Line ${i + 1}: option needs id or name`);
       if (!Number.isInteger(m.quantity) || m.quantity < 1 || m.quantity > 10) throw new HttpError(400, 'BAD_MODIFIER', `Line ${i + 1}: bad option quantity`);
     }
     const note = typeof l.note === 'string' ? l.note.slice(0, 200) : undefined;
-    return { variation_id: l.variation_id, quantity: qty, modifiers: mods, note };
+    return { sku, variation_id: sku ? null : l.variation_id, quantity: qty, modifiers: mods, note };
   });
 }
 
@@ -189,11 +168,29 @@ function parseCart(body) {
    and returns priced lines. Throws on anything not orderable right now. */
 async function priceCart(env, lines) {
   const loc = await locationId(env);
-  if (isSandbox(env)) {
+  // SKU → variation (the portable key; works the same in Sandbox once seeded)
+  const skus = [...new Set(lines.filter(l => l.sku).map(l => l.sku))];
+  if (skus.length) {
+    const found = await Promise.all(skus.map(sku => square(env, 'POST', '/v2/catalog/search', {
+      object_types: ['ITEM_VARIATION'], query: { exact_query: { attribute_name: 'sku', attribute_value: sku } }, limit: 10,
+    })));
+    const bySku = {};
+    skus.forEach((sku, k) => {
+      const hits = (found[k].objects || []).filter(o => !o.is_deleted && o.item_variation_data && String(o.item_variation_data.sku || '').toUpperCase() === sku);
+      if (hits.length > 1) throw new HttpError(409, 'DUPLICATE_SKU', `SKU ${sku} is used by more than one item in Square`);
+      if (hits.length === 1) bySku[sku] = hits[0].id;
+    });
+    lines.forEach((l, i) => {
+      if (!l.sku) return;
+      if (!bySku[l.sku]) throw new HttpError(409, 'ITEM_GONE', `Line ${i + 1}: this item is no longer on the menu`, { line: i + 1, sku: l.sku });
+      l.variation_id = bySku[l.sku];
+    });
+  }
+  if (isSandbox(env) && lines.some(l => !l.sku || l.modifiers.some(m => m.id))) {
     const map = await sandboxMap(env);
     for (const l of lines) {
-      l.variation_id = map[l.variation_id] || l.variation_id;
-      for (const m of l.modifiers) m.id = map[m.id] || m.id;
+      if (!l.sku) l.variation_id = map[l.variation_id] || l.variation_id;
+      for (const m of l.modifiers) if (m.id) m.id = map[m.id] || m.id;
     }
   }
   const varIds = [...new Set(lines.map(l => l.variation_id))];
@@ -224,6 +221,31 @@ async function priceCart(env, lines) {
     if (v.item_variation_data.pricing_type !== 'FIXED_PRICING') throw new HttpError(409, 'NOT_ONLINE', `Line ${n}: ${label} has no fixed price`, { line: n });
 
     const infos = new Map((item.item_data.modifier_list_info || []).filter(x => x.enabled !== false).map(x => [x.modifier_list_id, x]));
+    // Option names → IDs, only within this item's enabled lists
+    const byName = new Map();
+    for (const listId of infos.keys()) {
+      const list = objs.get(listId);
+      for (const md of (list && list.modifier_list_data.modifiers) || []) {
+        const k = norm(md.modifier_data.name);
+        byName.set(k, byName.has(k) && byName.get(k) !== md.id ? 'AMBIGUOUS' : md.id);
+      }
+    }
+    for (const m of l.modifiers) {
+      if (m.id) continue;
+      const id = byName.get(norm(m.name));
+      if (!id) throw new HttpError(409, 'BAD_OPTION', `Line ${n}: "${m.name}" is not an option for ${label}`, { line: n, option: m.name });
+      if (id === 'AMBIGUOUS') throw new HttpError(409, 'AMBIGUOUS_OPTION', `Line ${n}: "${m.name}" matches more than one option list`, { line: n, option: m.name });
+      m.id = id;
+    }
+    // Single-choice lists left empty: pickup orders default to takeaway; others use Square's own default.
+    const chosenLists = new Set(l.modifiers.map(m => modIndex.get(m.id) && modIndex.get(m.id).list.id));
+    for (const listId of infos.keys()) {
+      const list = objs.get(listId);
+      if (!list || chosenLists.has(listId) || list.modifier_list_data.selection_type !== 'SINGLE') continue;
+      const mods = list.modifier_list_data.modifiers || [];
+      const pick = mods.find(md => norm(md.modifier_data.name) === PICKUP_PREP) || mods.find(md => md.modifier_data.on_by_default);
+      if (pick && !pick.is_deleted && !soldOutAt(pick.modifier_data, loc)) l.modifiers.push({ id: pick.id, quantity: 1, auto: true });
+    }
     const perList = new Map();
     let modCents = 0;
     const outMods = [];
@@ -376,13 +398,13 @@ async function handleSeed(req, env) {
   for (const l of SNAPSHOT.modifierLists) objects.push({
     type: 'MODIFIER_LIST', id: '#' + l.id,
     modifier_list_data: { name: l.name, selection_type: l.single ? 'SINGLE' : 'MULTIPLE', allow_quantities: !l.single,
-      modifiers: l.mods.map(m => ({ type: 'MODIFIER', id: '#' + m.id, modifier_data: { name: m.name, price_money: { amount: m.cents, currency: 'AUD' } } })) },
+      modifiers: l.mods.map(m => ({ type: 'MODIFIER', id: '#' + m.id, modifier_data: { name: m.name, price_money: { amount: m.cents, currency: 'AUD' }, on_by_default: !!m.def } })) },
   });
   for (const it of SNAPSHOT.items) objects.push({
     type: 'ITEM', id: '#' + it.id,
     item_data: { name: it.name, product_type: 'FOOD_AND_BEV', tax_ids: ['#gst'],
       modifier_list_info: it.modifierLists.map(id => ({ modifier_list_id: '#' + id, enabled: true })),
-      variations: it.variations.map(v => ({ type: 'ITEM_VARIATION', id: '#' + v.id, item_variation_data: { item_id: '#' + it.id, name: v.name, pricing_type: 'FIXED_PRICING', price_money: { amount: v.cents, currency: 'AUD' } } })) },
+      variations: it.variations.map(v => ({ type: 'ITEM_VARIATION', id: '#' + v.id, item_variation_data: { item_id: '#' + it.id, name: v.name, sku: v.sku, pricing_type: 'FIXED_PRICING', price_money: { amount: v.cents, currency: 'AUD' } } })) },
   });
   const res = await square(env, 'POST', '/v2/catalog/batch-upsert', { idempotency_key: crypto.randomUUID(), batches: [{ objects }] });
   SANDBOX_MAP = null;
