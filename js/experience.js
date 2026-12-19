@@ -164,7 +164,7 @@
   }
 
   /* -------------------------------------------------------------- live bowl */
-  const state = () => ({ base: sel.base, size: sel.size, toppings: BYO.filter(g => !g.single).flatMap(g => [...sel[g.id]]) });
+  const state = () => ({ base: sel.base, size: sel.size, toppings: BYO.filter(g => !g.single).flatMap(g => [...sel[g.id]].flatMap(n => Array(sel.qty[n] || 1).fill(n))) });
   let prevKeys = new Set();
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function paintBowl() {
@@ -198,15 +198,20 @@
   const SIZES_ = Object.keys(VIA);
   function encode() {
     const masks = ORDER.map(id => { const g = BYO.find(x => x.id === id); return g.items.reduce((m, [n], i) => sel[id].has(n) ? m + 2 ** i : m, 0).toString(36); });
-    return [BASES.indexOf(sel.base), SIZES_.indexOf(sel.size), ...masks].join(".");
+    // extra portions: q + one 3-char token per topping taken more than once (group, item index in base 36, count)
+    const extra = ORDER.flatMap((id, k) => BYO.find(x => x.id === id).items.map(([n], i) => sel[id].has(n) && (sel.qty[n] || 1) > 1 ? k + i.toString(36) + sel.qty[n] : "").filter(Boolean));
+    return [BASES.indexOf(sel.base), SIZES_.indexOf(sel.size), ...masks, ...(extra.length ? ["q" + extra.join("-")] : [])].join(".");
   }
   function decode(code) {
-    const p = String(code).split("."); if (p.length !== 2 + ORDER.length) return false;
+    const p = String(code).split("."); const qp = p.length === 3 + ORDER.length && /^q/.test(p[p.length - 1]) ? p.pop() : "";
+    if (p.length !== 2 + ORDER.length) return false;
     const b = BASES[+p[0]], s = SIZES_[+p[1]]; if (!b || !s) return false;
     sel.base = b; sel.size = s;
     ORDER.forEach((id, k) => { const g = BYO.find(x => x.id === id), m = parseInt(p[2 + k], 36) || 0; sel[id] = new Set(g.items.filter((_, i) => Math.floor(m / 2 ** i) % 2).map(x => x[0])); });
-    document.querySelectorAll("#steps .pills").forEach(box => { const id = box.dataset.g, g = BYO.find(x => x.id === id);
-      box.querySelectorAll(".pill").forEach(pl => pl.setAttribute("aria-pressed", g.single ? sel[id] === pl.dataset.n : sel[id].has(pl.dataset.n))); });
+    sel.qty = {};
+    qp.slice(1).split("-").forEach(t => { const id = ORDER[+t[0]], g = id && BYO.find(x => x.id === id), it = g && g.items[parseInt(t[1], 36)], c = +t.slice(2);
+      if (it && sel[id].has(it[0]) && c >= 2) sel.qty[it[0]] = Math.min(typeof QMAX === "number" ? QMAX : 3, c); });
+    syncPills();
     return true;
   }
   const shareUrl = name => PAGE + "?b=" + encode() + (name ? "&n=" + encodeURIComponent(name.slice(0, 40)) : "") + "&src=share#build";
@@ -272,7 +277,8 @@
     const base = st.base.replace("Açaí & vegan coconut twist", "Açaí & coconut twist");
     x.fillText(`${st.size} · ${base}`, W / 2, y + 6); y += 70;
     x.fillStyle = "rgba(247,241,232,.88)"; x.font = "500 30px Montserrat, sans-serif";
-    const tops = st.toppings.length ? st.toppings.join(" · ") : "Granola · strawberries · banana";
+    const tally = {}; st.toppings.forEach(n => { tally[n] = (tally[n] || 0) + 1; });
+    const tops = st.toppings.length ? Object.entries(tally).map(([n, q]) => q > 1 ? `${n} ×${q}` : n).join(" · ") : "Granola · strawberries · banana";
     for (const l of wrap(x, tops, 900).slice(0, 3)) { x.fillText(l, W / 2, y); y += 44; }
     const qr = await loadSVG(qrSVG(url, 300, "#3A141F", "#F7F1E8")); x.drawImage(qr, W / 2 - 150, 1500, 300, 300);
     x.fillStyle = "#F7F1E8"; x.font = "600 30px Montserrat, sans-serif"; x.fillText("Scan to order this exact bowl", W / 2, 1852);

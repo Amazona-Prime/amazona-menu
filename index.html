@@ -118,6 +118,13 @@ section.block{padding-block:40px}
 .pill span{color:var(--muted);margin-left:6px;font-size:12px}
 .pill[aria-pressed="true"]{background:var(--chip);border-color:var(--chip-fg);color:var(--chip-fg)}
 .pill[aria-pressed="true"] span{color:var(--chip-fg)}
+.pw{display:inline-flex;align-items:stretch}
+.pw.on .pill{border-top-right-radius:0;border-bottom-right-radius:0}
+.qs{display:inline-flex;align-items:center;border:1px solid var(--chip-fg);border-left:0;border-radius:0 999px 999px 0;background:var(--chip);color:var(--chip-fg)}
+.qs[hidden]{display:none!important}
+.qs button{border:0;background:transparent;color:inherit;font:inherit;font-size:16px;font-weight:600;min-width:34px;min-height:36px;cursor:pointer}
+.qs button:disabled{opacity:.35;cursor:default}
+.qs b{min-width:14px;text-align:center;font-size:13px}
 .summary{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);background:var(--hero-bg);color:var(--hero-fg);border-radius:20px;padding:20px}
 .summary h3{font-size:22px;font-weight:600}
 .summary ul{list-style:none;padding:0;margin:14px 0;font-size:13px;display:flex;flex-direction:column;gap:6px}
@@ -491,26 +498,35 @@ $("grid").addEventListener("click",e=>{
   if(e.target.closest(".add")){const k=card.dataset.size;addLine(b.n,k,b.p[k],{sku:SKU[b.n]&&SKU[b.n][k]})}
 });
 
-const sel={base:"Organic açaí",size:"Power"};BYO.forEach(g=>{if(!g.single)sel[g.id]=new Set()});
+const QMAX=3;const sel={base:"Organic açaí",size:"Power",qty:{}};BYO.forEach(g=>{if(!g.single)sel[g.id]=new Set()});
+const qn=n=>sel.qty[n]||1;
 $("steps").innerHTML=BYO.map((g,gi)=>`<div class="step"><h3><em>${String(gi+1).padStart(2,"0")}</em>${g.t}</h3><p class="hint">${g.hint}</p>
- <div class="pills" data-g="${g.id}">${g.items.map(([n,p])=>`<button type="button" class="pill" data-n="${n}" aria-pressed="${g.single?sel[g.id]===n:false}">${n}${g.id==="size"?`<span>${fmt(p)}</span>`:(p?`<span>+${fmt(p)}</span>`:"")}</button>`).join("")}</div></div>`).join("");
+ <div class="pills" data-g="${g.id}">${g.items.map(([n,p])=>{const b=`<button type="button" class="pill" data-n="${n}" aria-pressed="${g.single?sel[g.id]===n:false}">${n}${g.id==="size"?`<span>${fmt(p)}</span>`:(p?`<span>+${fmt(p)}</span>`:"")}</button>`;
+   return g.single?b:`<span class="pw" data-n="${n}">${b}<span class="qs" hidden><button type="button" data-q="-1" aria-label="One less ${n}">−</button><b aria-live="polite">1</b><button type="button" data-q="1" aria-label="One more ${n}">+</button></span></span>`}).join("")}</div></div>`).join("");
+function syncPills(){document.querySelectorAll("#steps .pills").forEach(box=>{const id=box.dataset.g,g=BYO.find(x=>x.id===id);
+  box.querySelectorAll(".pill").forEach(pl=>pl.setAttribute("aria-pressed",g.single?sel[id]===pl.dataset.n:sel[id].has(pl.dataset.n)));
+  if(!g.single)box.querySelectorAll(".pw").forEach(w=>{const n=w.dataset.n,on=sel[id].has(n),qs=w.querySelector(".qs");qs.hidden=!on;w.classList.toggle("on",on);
+    qs.querySelector("b").textContent=qn(n);qs.querySelector('[data-q="1"]').disabled=qn(n)>=QMAX})})}
 $("steps").addEventListener("click",e=>{
-  const p=e.target.closest(".pill");if(!p)return;
-  const gid=p.parentElement.dataset.g,g=BYO.find(x=>x.id===gid);
-  if(g.single){sel[gid]=p.dataset.n;p.parentElement.querySelectorAll(".pill").forEach(x=>x.setAttribute("aria-pressed",x===p))}
-  else{const s=sel[gid];s.has(p.dataset.n)?s.delete(p.dataset.n):s.add(p.dataset.n);p.setAttribute("aria-pressed",s.has(p.dataset.n))}
-  renderByo()});
+  const q=e.target.closest("[data-q]"),p=e.target.closest(".pill");if(!q&&!p)return;
+  const gid=e.target.closest(".pills").dataset.g,g=BYO.find(x=>x.id===gid);
+  if(q){const n=q.closest(".pw").dataset.n,v=qn(n)+(+q.dataset.q);
+    if(v<1){sel[gid].delete(n);delete sel.qty[n]}else sel.qty[n]=Math.min(QMAX,v)}
+  else if(g.single)sel[gid]=p.dataset.n;
+  else{const s=sel[gid],n=p.dataset.n;if(s.has(n)){s.delete(n);delete sel.qty[n]}else s.add(n)}
+  syncPills();renderByo()});
 function byoLines(){
-  const out=[["V.I.A. "+sel.size,VIA[sel.size]],[sel.base,0]];
-  BYO.filter(g=>!g.single).forEach(g=>g.items.forEach(([n,p])=>{if(sel[g.id].has(n))out.push([n,p])}));
+  const out=[["V.I.A. "+sel.size,VIA[sel.size],1],[sel.base,0,1]];
+  BYO.filter(g=>!g.single).forEach(g=>g.items.forEach(([n,p])=>{if(sel[g.id].has(n))out.push([n,p*qn(n),qn(n)])}));
   return out}
+const qlabel=(n,q)=>q>1?`${n} ×${q}`:n;
 function renderByo(){const l=byoLines();
-  $("sumList").innerHTML=l.map(([n,p])=>`<li><span>${n}</span><span>${p?fmt(p):"incl."}</span></li>`).join("");
+  $("sumList").innerHTML=l.map(([n,p,q])=>`<li><span>${qlabel(n,q)}</span><span>${p?fmt(p):"incl."}</span></li>`).join("");
   $("sumTotal").textContent=fmt(l.reduce((a,[,p])=>a+p,0))}
 renderByo();
 $("byoAdd").addEventListener("click",()=>{const l=byoLines();
-  addLine("Build your bowl",`${sel.size} · ${l.slice(1).map(x=>x[0]).join(", ")}`,l.reduce((a,[,p])=>a+p,0),
-    {sku:SKU.VIA[sel.size],mods:l.slice(1).map(([n])=>SQN[n]||n)})});
+  addLine("Build your bowl",`${sel.size} · ${l.slice(1).map(([n,,q])=>qlabel(n,q)).join(", ")}`,l.reduce((a,[,p])=>a+p,0),
+    {sku:SKU.VIA[sel.size],mods:l.slice(1).map(([n,,q])=>q>1?{name:SQN[n]||n,quantity:q}:SQN[n]||n)})});
 
 function addLine(n,detail,price,extra){cart.push(Object.assign({n,detail,price},extra||{}));renderCart();toast(`${n} added`)}
 function renderCart(){
