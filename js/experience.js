@@ -82,6 +82,22 @@
     "Rose petals": [G.petal, 2], "Plant protein powder": [G.dots("#F3EEE3", 18, .9), 2],
   };
 
+  // Real topping photos (AI-generated in AMAZONA's Canva, background removed). [file, how many, size in the 300 frame, kind, max tilt]
+  const TOP = {
+    "Banana": ["banana", 2, 40], "Strawberries": ["strawberry", 2, 40], "Blueberries": ["blueberry", 2, 34], "Raspberries": ["raspberry", 2, 36],
+    "Kiwi": ["kiwi", 2, 36], "Apple": ["apple", 2, 40], "Passionfruit": ["passionfruit", 1, 40],
+    "Granola (Amazon Power)": ["granola", 2, 42, 0, 15], "Gluten-free granola": ["granola", 2, 42, 0, 15], "Supergrains granola": ["granola", 2, 42, 0, 15], "Paleo probiotic granola": ["granola", 2, 42, 0, 15], "Keto granola": ["granola", 2, 42, 0, 15],
+    "Crushed pistachios": ["pistachio", 2, 28, 0, 10], "Crushed macadamia": ["macadamia", 2, 28, 0, 10], "Crushed almonds": ["almond", 2, 28, 0, 10],
+    "Coconut milk ice cream": ["coconut-scoop", 1, 66, "top", 0], "Thai milk tea ice cream": ["thaitea-scoop", 1, 66, "top", 0], "Mango ice cream": ["mango-scoop", 1, 66, "top", 0],
+    "Pistachio kataifi": ["kataifi", 1, 46, 0, 8], "Brownie bites": ["brownie", 2, 34, 0, 20], "Kinder Bueno stick": ["bueno", 1, 62, "stand", 0],
+    "Marshmallows": ["marshmallow", 2, 34, 0, 20], "Nutella biscuit": ["nutella-biscuit", 1, 50, "stand", 0], "Biscoff biscuit": ["biscoff-biscuit", 1, 52, "stand", 0],
+    "Oreo cookie": ["oreo", 1, 48, "stand", 0], "Biscoff crumbs": ["biscoff-crumbs", 2, 26, 0, 8], "Oreo crumbs": ["oreo-crumbs", 2, 26, 0, 8],
+    "Choc chip mini cookies": ["choc-chip", 1, 42, 0, 15], "Chocolate mini bar": ["choc-bar", 1, 46, "stand", 0], "Cacao nibs": ["cacao", 2, 24, 0, 8],
+    "Chia seeds": ["chia", 2, 24, 0, 8], "Organic goji berries": ["goji", 2, 26, 0, 15], "3-mix quinoa": ["quinoa", 2, 24, 0, 8], "Golden flaxseeds": ["flax", 2, 24, 0, 8],
+    "Shredded coconut": ["coconut", 2, 28, 0, 10], "Organic dates": ["dates", 1, 40, 0, 20], "Organic figs": ["figs", 1, 40, 0, 20],
+    "Rose petals": ["rose", 2, 28, 0, 30], "Plant protein powder": ["protein", 1, 30, 0, 5],
+  };
+  const topURL = f => "img/toppings/" + f + ".webp";
   const SWIRL_ITEMS = new Set(["Chia seeds", "Cacao nibs", "3-mix quinoa", "Golden flaxseeds", "Shredded coconut", "Rose petals", "Plant protein powder", "Biscoff crumbs", "Oreo crumbs", "Crushed pistachios", "Crushed macadamia", "Crushed almonds", "Pistachio kataifi", "Organic goji berries"]);
   function drizzle(color, i, p) {
     // a ribbon of sauce zig-zagging down the swirl
@@ -91,12 +107,15 @@
     return `<path d="${d}" stroke="${color}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="#fff" stroke-opacity=".28" stroke-width="1.4" fill="none" stroke-linecap="round" transform="translate(-1 -1.4)"/>`;
   }
   const photoURL = n => "img/bowls/" + n + ".webp";
-  const PHOTO_DATA = {}; // data: URLs for the story canvas (external images don't draw into a canvas from an SVG)
-  async function photoData(n) {
-    if (PHOTO_DATA[n]) return PHOTO_DATA[n];
-    const b = await (await fetch(photoURL(n))).blob();
-    return (PHOTO_DATA[n] = await new Promise(ok => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.readAsDataURL(b); }));
+  const PHOTO_DATA = {}; // data: URLs for the story canvas (external images don't draw into a canvas from an SVG), keyed by URL
+  async function urlData(u) {
+    if (PHOTO_DATA[u]) return PHOTO_DATA[u];
+    const b = await (await fetch(u)).blob();
+    return (PHOTO_DATA[u] = await new Promise(ok => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.readAsDataURL(b); }));
   }
+  const photoData = n => urlData(photoURL(n));
+  const imgSrc = (u, embed) => (embed && PHOTO_DATA[u]) || u;
+  const sticker = (u, x, y, w, rot) => `<image href="${u}" xlink:href="${u}" x="${(x - w / 2).toFixed(1)}" y="${(y - w / 2).toFixed(1)}" width="${w}" height="${w}" preserveAspectRatio="xMidYMid meet"${rot ? ` transform="rotate(${rot.toFixed(1)} ${x} ${y})"` : ""}/>`;
   // toppings: array of web names in pick order. Returns {svg, keys}
   function bowlSVG(state, opts) {
     opts = opts || {};
@@ -104,12 +123,23 @@
     const scale = { Starter: .88, Classic: .94, Power: 1, Ultimate: 1.05 }[state.size] || 1;
     // The açaí photo already shows the V.I.A. toppings (granola, strawberries, banana); other bases draw them.
     const picks = [...(p.baked ? [] : ["Granola (Amazon Power)", "Strawberries", "Banana"]), ...state.toppings];
-    const parts = [], keys = [], count = {};
+    const parts = [], keys = [], count = {}; let stands = 0;
     let dz = 0;
     picks.forEach((name, idx) => {
       count[name] = (count[name] || 0) + 1;
       const key = name + "#" + count[name] + (!p.baked && idx < 3 ? "#base" : "");
       if (COL.sauce[name]) { parts.push([5, key, drizzle(COL.sauce[name], dz++, p)]); keys.push(key); return; }
+      const tp = TOP[name];
+      if (tp) {
+        const [file, n, w, kind, tilt = 35] = tp, r = rnd(hash(key + state.base)), u = imgSrc(topURL(file), opts.embed);
+        const tl = () => (r() * 2 - 1) * tilt;
+        let g = "";
+        if (kind === "top") { const x = 192 - (count[name] - 1) * 22; g = sticker(u, x, 158, w, 0); }
+        else if (kind === "stand") { const x = [94, 194, 116, 170][stands++ % 4]; g = sticker(u, x, 142, w, (x < 139 ? -1 : 1) * (10 + r() * 12)); }
+        else { const zone = SWIRL_ITEMS.has(name) ? "swirl" : "rim"; for (let i = 0; i < n; i++) { const [x, y] = spot(r, zone, p); g += sticker(u, Math.round(x * 10) / 10, Math.round(y * 10) / 10 - (zone === "rim" ? w * .22 : 0), w, tl()); } }
+        parts.push([kind === "stand" ? 7 : kind === "top" ? 8 : SWIRL_ITEMS.has(name) ? 3 : 6, key, g]); keys.push(key);
+        return;
+      }
       const look = LOOK[name]; if (!look) return;
       const [fn, n, kind] = look, r = rnd(hash(key + state.base));
       const big = (x, y, svg, k) => `<g transform="translate(${x} ${y}) scale(${k || 1.75}) translate(${-x} ${-y})">${svg}</g>`;
@@ -122,7 +152,7 @@
     parts.sort((a, b) => a[0] - b[0]);
     const anim = opts.newKeys || new Set();
     const body = parts.map(([, k, g]) => `<g class="tp${anim.has(k) ? " drop" : ""}" data-k="${esc(k)}">${g}</g>`).join("");
-    const href = opts.embed && PHOTO_DATA[p.img] ? PHOTO_DATA[p.img] : photoURL(p.img);
+    const href = imgSrc(photoURL(p.img), opts.embed);
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 300 300" role="img" aria-label="${esc(opts.label || "Your bowl")}">
       <defs><filter id="tsh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.3" flood-color="#2a0f14" flood-opacity=".38"/></filter></defs>
       <ellipse cx="139" cy="290" rx="${96 * scale}" ry="7" fill="#000" opacity=".14"/>
@@ -232,7 +262,9 @@
     x.fillStyle = "rgba(220,239,253,.08)"; x.beginPath(); x.arc(W / 2, 690, 430, 0, Math.PI * 2); x.fill();
     x.textAlign = "center"; x.fillStyle = "#C4993B"; x.font = "600 56px 'Playfair Display', Georgia, serif"; x.fillText("A M A Z O N A", W / 2, 170);
     x.fillStyle = "rgba(247,241,232,.75)"; x.font = "500 26px Montserrat, sans-serif"; x.fillText("GORDON  ·  ORGANIC AÇAÍ SOFT SERVE", W / 2, 222);
-    await photoData((PHOTO[st.base] || PHOTO['Organic açaí']).img).catch(() => {});
+    const pb = PHOTO[st.base] || PHOTO['Organic açaí'];
+    const topUrls = [...(pb.baked ? [] : ["Granola (Amazon Power)", "Strawberries", "Banana"]), ...st.toppings].filter(n => TOP[n]).map(n => topURL(TOP[n][0]));
+    await Promise.all([photoData(pb.img), ...[...new Set(topUrls)].map(urlData)].map(pr => pr.catch(() => {})));
     const bowl = await loadSVG(bowlSVG(st, { embed: true }).svg); x.drawImage(bowl, 160, 290, 760, 760);
     x.fillStyle = "#F7F1E8"; x.font = "600 84px 'Playfair Display', Georgia, serif";
     let y = 1190; for (const l of wrap(x, name, 940).slice(0, 2)) { x.fillText(l, W / 2, y); y += 96; }
