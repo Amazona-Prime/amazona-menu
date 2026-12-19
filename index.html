@@ -122,7 +122,7 @@ section.block{padding-block:40px}
 .summary .total b{font-family:var(--display);font-size:28px;font-variant-numeric:tabular-nums}
 .summary .btn{width:100%}
 .pickup{display:grid;gap:6px}.pickup h3{margin:4px 0;font-size:15px}
-.pickup label{font-size:12px;opacity:.75}.pickup input{font:inherit;padding:11px 12px;border-radius:10px;border:1px solid currentColor;background:transparent;color:inherit}
+.pickup label{font-size:12px;opacity:.75}.pickup input,.pickup select{font:inherit;padding:11px 12px;border-radius:10px;border:1px solid currentColor;background:transparent;color:inherit}
 .pk-err{margin:0;font-size:13px;color:#D93A3A}.pk-back{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;justify-self:center}
 
 /* Visit */
@@ -379,6 +379,7 @@ section[id]{scroll-margin-top:70px}
       <h3>Pickup at AMAZONA Gordon</h3>
       <label for="pkName">Name for the order</label><input id="pkName" autocomplete="given-name" required maxlength="60">
       <label for="pkPhone">Mobile (we'll text if anything changes)</label><input id="pkPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16">
+      <label for="pkTime">Pickup time</label><select id="pkTime"></select>
       <p class="pk-err" id="pkErr" role="alert" hidden></p>
       <button class="btn" id="pkPay" type="submit" style="background:var(--accent);color:var(--accent-fg);width:100%">Pay securely with Square</button>
       <button class="pk-back" id="pkBack" type="button">Back to order</button>
@@ -671,8 +672,16 @@ renderCart=function(){_render2();payKey=null;if(!CHECKOUT_API)return;
   $("pickup").hidden=true;$("checkoutBtn").hidden=false;
   $("checkoutNote").textContent=direct()?"You'll pay on Square's secure page. No need to add anything again.":
     cart.length?"Drinks and desserts are joining direct checkout soon. For now this order continues on our Square ordering page.":""};
+/* Pickup slots in Sydney time: ASAP, then every 15 min until last order 8:45pm */
+function sydMin(d){const p=Object.fromEntries(new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Sydney",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d).map(x=>[x.type,x.value]));return +p.hour*60+ +p.minute}
+function fillSlots(){const now=new Date(),m=sydMin(now),open=m>=420&&m<=1245,sel=$("pkTime");
+  const lab=t=>{const h=Math.floor(t/60),mm=String(t%60).padStart(2,"0");return `${(h%12)||12}:${mm}${h<12?"am":"pm"}`};
+  sel.innerHTML=open?`<option value="">As soon as possible · about 10 min</option>`:"";
+  for(let t=Math.max(Math.ceil((m+20)/15)*15,420);t<=1245&&open;t+=15)sel.insertAdjacentHTML("beforeend",`<option value="${new Date(now.getTime()+(t-m)*60000).toISOString()}">Today ${lab(t)}</option>`);
+  $("pkPay").disabled=!open;
+  if(!open){$("pkErr").textContent="Online ordering is open 7am to 8:45pm. See you then!";$("pkErr").hidden=false}}
 $("checkoutBtn").addEventListener("click",e=>{if(!direct())return;e.preventDefault();
-  $("checkoutBtn").hidden=true;$("pickup").hidden=false;$("pkErr").hidden=true;$("pkName").focus()});
+  $("checkoutBtn").hidden=true;$("pickup").hidden=false;$("pkErr").hidden=true;fillSlots();$("pkName").focus()});
 $("pkBack").onclick=()=>{$("pickup").hidden=true;$("checkoutBtn").hidden=false};
 $("pickup").addEventListener("submit",async e=>{e.preventDefault();
   const err=m=>{$("pkErr").textContent=m;$("pkErr").hidden=false};$("pkErr").hidden=true;
@@ -680,7 +689,7 @@ $("pickup").addEventListener("submit",async e=>{e.preventDefault();
   const btn=$("pkPay");btn.disabled=true;btn.textContent="Opening secure checkout…";
   payKey=payKey||(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)+"-"+Math.random().toString(36).slice(2));
   const body={idempotency_key:payKey,expected_total_cents:Math.round(cart.reduce((a,c)=>a+c.price,0)*100),
-    pickup:{name:$("pkName").value.trim(),phone:$("pkPhone").value.trim()},
+    pickup:Object.assign({name:$("pkName").value.trim(),phone:$("pkPhone").value.trim()},$("pkTime").value?{time:$("pkTime").value}:{}),
     lines:cart.map(c=>({sku:c.sku,quantity:1,modifiers:(c.mods||[]).map(name=>({name}))}))};
   try{const r=await fetch(CHECKOUT_API.replace(/\/+$/,"")+"/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
     const d=await r.json();
