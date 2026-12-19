@@ -71,8 +71,8 @@ When AMAZONA moves to a new POS, only `worker.js` needs to be rewritten. The men
 - **Live on the menu now:** all 9 Signature bowls plus Build Your Bowl, every size and all 60 options. Their prices were checked against Square on 19 Dec 2026 and every one matched.
 - **Turning it on:** set `CHECKOUT_API` in `index.html` to the Worker URL. While it is empty, the menu works the same as before.
 - **Drinks and desserts (20 Dec 2026):** connected for all 75 items plus every size and option. A milk name that exists in two lists is sent with the list name, e.g. `{ "name": "Oat Milk", "list": "Milk Option (Full Cream standard) - Hot" }`.
-  - Exception: **Extra shot on 6 iced coffees.** Square doesn't have that option on these items, so a cart with it continues on Square Online until the option is added in Square.
-- End-to-end test: the real page generated 266 cart lines, and the Worker priced every one exactly the same as the page.
+  - Extra shot on the 6 iced coffees: the "Coffee Strength" list was added to them in Square on 20 Dec 2026 (approved by Jan), so every item and option now goes through direct checkout.
+- End-to-end test: the real page generated 272 cart lines, and the Worker priced every one exactly the same as the page.
 
 ## Production test-case data (verified from Square on 1 Dec 2026)
 
