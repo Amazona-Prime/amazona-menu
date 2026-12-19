@@ -7,6 +7,7 @@
 <meta name="description" content="Order organic açaí soft serve bowls, specialty coffee, ceremonial matcha, cold-pressed juices and Basque cheesecake from AMAZONA at Gordon Centre for pickup.">
 <link rel="canonical" href="https://amazona-prime.github.io/amazona-menu/">
 <meta name="theme-color" content="#511E2C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CafeOrCoffeeShop", "name": "AMAZONA Gordon", "alternateName": "AMAZONA Premium Açaí & Dessert", "url": "https://amazona-prime.github.io/amazona-menu/", "menu": "https://amazona-prime.github.io/amazona-menu/#menu", "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/36111907d204329119566e265093c225f0b3ea9d/original.png", "telephone": "+61 491 767 676", "email": "hello@amazona.com.au", "address": {"@type": "PostalAddress", "streetAddress": "Shop 17, 802-808 Pacific Hwy", "addressLocality": "Gordon", "addressRegion": "NSW", "postalCode": "2072", "addressCountry": "AU"}, "geo": {"@type": "GeoCoordinates", "latitude": -33.7552845, "longitude": 151.1514768}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "07:00", "closes": "21:00"}], "servesCuisine": ["Açaí bowls", "Coffee", "Matcha", "Desserts"], "priceRange": "$$", "acceptsReservations": false, "sameAs": ["https://www.instagram.com/amazona_au/", "https://www.facebook.com/amazona.com.au"], "potentialAction": {"@type": "OrderAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://amazona-prime.github.io/amazona-menu/#menu", "actionPlatform": ["https://schema.org/DesktopWebPlatform", "https://schema.org/MobileWebPlatform"]}, "deliveryMethod": "http://purl.org/goodrelations/v1#DeliveryModePickUp"}}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AMAZONA">
 <meta property="og:title" content="Order AMAZONA Gordon | Açaí, Drinks &amp; Desserts">
@@ -533,6 +534,7 @@ $("byoAdd").addEventListener("click",()=>{const l=byoLines();
     {sku:SKU.VIA[sel.size],mods:l.slice(1).map(([n,,q])=>q>1?{name:SQN[n]||n,quantity:q}:SQN[n]||n)})});
 
 // price is per item; qty is how many of that exact item (same size and options). Adding the same thing again adds one more.
+const escH=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LQMAX=20,lq=c=>c.qty||1,lineTotal=c=>c.price*lq(c),cartTotal=()=>cart.reduce((a,c)=>a+lineTotal(c),0);
 const same=(a,b)=>a.n===b.n&&a.detail===b.detail&&a.sku===b.sku&&Math.abs(a.price-b.price)<.001&&JSON.stringify(a.mods||[])===JSON.stringify(b.mods||[]);
 function pushLine(o){const hit=cart.find(c=>same(c,o));if(hit)hit.qty=Math.min(LQMAX,lq(hit)+lq(o));else cart.push(Object.assign({},o,{qty:lq(o)}));return hit?lq(hit):lq(o)}
@@ -541,7 +543,7 @@ function renderCart(){
   const t=cartTotal(),items=cart.reduce((a,c)=>a+lq(c),0);
   $("barCount").textContent=items?`${items} item${items>1?"s":""} in your order`:"Your order is empty";
   $("barTotal").textContent=fmt(t);$("cartTotal").textContent=fmt(t);
-  $("lines").innerHTML=cart.length?cart.map((c,i)=>`<div class="line"><div><strong>${c.n}</strong><small>${c.detail}</small><div class="lq"><span class="qs"><button type="button" data-lq="-1" data-i="${i}" aria-label="One less ${c.n}">−</button><b aria-live="polite">${lq(c)}</b><button type="button" data-lq="1" data-i="${i}" aria-label="One more ${c.n}"${lq(c)>=LQMAX?" disabled":""}>+</button></span><button type="button" data-rm="${i}">Remove</button></div></div><span>${fmt(lineTotal(c))}${lq(c)>1?`<small>${fmt(c.price)} each</small>`:""}</span></div>`).join(""):`<p class="empty">Nothing here yet. Pick a bowl to start.</p>`}
+  $("lines").innerHTML=cart.length?cart.map((c,i)=>`<div class="line"><div><strong>${escH(c.n)}</strong><small>${escH(c.detail)}</small><div class="lq"><span class="qs"><button type="button" data-lq="-1" data-i="${i}" aria-label="One less ${escH(c.n)}">−</button><b aria-live="polite">${lq(c)}</b><button type="button" data-lq="1" data-i="${i}" aria-label="One more ${escH(c.n)}"${lq(c)>=LQMAX?" disabled":""}>+</button></span><button type="button" data-rm="${i}">Remove</button></div></div><span>${fmt(lineTotal(c))}${lq(c)>1?`<small>${fmt(c.price)} each</small>`:""}</span></div>`).join(""):`<p class="empty">Nothing here yet. Pick a bowl to start.</p>`}
 renderCart();
 $("lines").addEventListener("click",e=>{const r=e.target.dataset.rm;if(r!==undefined){cart.splice(+r,1);renderCart();return}
   const b=e.target.closest("[data-lq]");if(!b)return;const c=cart[+b.dataset.i],v=lq(c)+(+b.dataset.lq);
@@ -782,6 +784,22 @@ $("pickup").addEventListener("submit",async e=>{e.preventDefault();
 renderCart();
 
 let tt;function toast(m){const el=$("toast");el.textContent=m;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,1600)}
+
+// Dialogs: Escape closes the top one, focus moves into a dialog when it opens, stays inside while open, and returns after
+(()=>{const ids=["shareSheet","sheet","drawer"],back={};
+ const box=id=>document.getElementById(id),openOne=()=>ids.map(box).find(el=>el&&!el.hidden);
+ const focusables=el=>[...el.querySelectorAll('button,a[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&x.offsetParent!==null);
+ const obs=new MutationObserver(ms=>ms.forEach(({target:el})=>{
+   if(el.hidden){const b=back[el.id];back[el.id]=null;if(b&&document.contains(b)&&!openOne())b.focus({preventScroll:true})}
+   else{if(!back[el.id])back[el.id]=document.activeElement;setTimeout(()=>{if(!el.contains(document.activeElement)){const c=el.querySelector(".close")||focusables(el)[0];c&&c.focus({preventScroll:true})}},0)}}));
+ const watch=()=>ids.forEach(id=>{const el=box(id);if(el&&!el.dataset.kb){el.dataset.kb=1;obs.observe(el,{attributes:true,attributeFilter:["hidden"]})}});
+ watch();addEventListener("load",watch);setTimeout(watch,0);
+ document.addEventListener("keydown",e=>{const el=openOne();if(!el)return;
+   if(e.key==="Escape"){el.hidden=true;e.preventDefault();return}
+   if(e.key==="Tab"){const f=focusables(el);if(!f.length)return;const first=f[0],last=f[f.length-1];
+     if(e.shiftKey&&document.activeElement===first){last.focus();e.preventDefault()}else if(!e.shiftKey&&document.activeElement===last){first.focus();e.preventDefault()}}});})();
+// Pickup times go stale if the form sits open; rebuild them when the list is opened, keeping the choice if still valid
+["focus","mousedown","touchstart"].forEach(ev=>$("pkTime").addEventListener(ev,()=>{const t=$("pkTime"),v=t.value;fillSlots();if([...t.options].some(o=>o.value===v))t.value=v},{passive:true}));
 </script>
 <script src="js/qr.js"></script>
 <script src="js/experience.js"></script>

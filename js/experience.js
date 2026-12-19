@@ -153,12 +153,13 @@
     const anim = opts.newKeys || new Set();
     const body = parts.map(([, k, g]) => `<g class="tp${anim.has(k) ? " drop" : ""}" data-k="${esc(k)}">${g}</g>`).join("");
     const href = imgSrc(photoURL(p.img), opts.embed);
+    const fid = "tsh" + (++bowlSVG.n || (bowlSVG.n = 1));
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 300 300" role="img" aria-label="${esc(opts.label || "Your bowl")}">
-      <defs><filter id="tsh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.3" flood-color="#2a0f14" flood-opacity=".38"/></filter></defs>
+      <defs><filter id="${fid}" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.3" flood-color="#2a0f14" flood-opacity=".38"/></filter></defs>
       <ellipse cx="139" cy="290" rx="${96 * scale}" ry="7" fill="#000" opacity=".14"/>
       <g transform="translate(139 290) scale(${scale}) translate(-139 -290)">
         <image href="${href}" xlink:href="${href}" x="0" y="0" width="300" height="300" preserveAspectRatio="xMidYMid meet"/>
-        <g filter="url(#tsh)">${body}</g>
+        <g filter="url(#${fid})">${body}</g>
       </g></svg>`;
     return { svg, keys };
   }
@@ -171,8 +172,8 @@
     const st = state(), first = !paintBowl.done;
     const { keys } = bowlSVG(st);
     const newKeys = first || reduceMotion ? new Set() : new Set(keys.filter(k => !prevKeys.has(k)));
-    const out = bowlSVG(st, { newKeys, label: `Your ${st.size} bowl with ${st.toppings.length} extras` }).svg;
-    document.querySelectorAll(".bowlviz").forEach(el => { el.innerHTML = out; });
+    const label = `Your ${st.size} bowl with ${st.toppings.length} extras`;
+    document.querySelectorAll(".bowlviz").forEach(el => { el.innerHTML = bowlSVG(st, { newKeys, label }).svg; }); // own svg each: filter ids stay unique
     prevKeys = new Set(keys); paintBowl.done = true;
     const mini = $("byoMiniTotal"); if (mini) mini.textContent = $("sumTotal").textContent;
   }
