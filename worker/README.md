@@ -70,7 +70,9 @@ When AMAZONA moves to a new POS, only `worker.js` needs to be rewritten. The men
 - Single-choice lists that aren't selected are filled in automatically. Preparation becomes **Takeaway (With Lid)** for pickup, and the soft serve base uses Square's default.
 - **Live on the menu now:** all 9 Signature bowls plus Build Your Bowl, every size and all 60 options. Their prices were checked against Square on 19 Dec 2026 and every one matched.
 - **Turning it on:** set `CHECKOUT_API` in `index.html` to the Worker URL. While it is empty, the menu works the same as before.
-- **Drinks and desserts:** not yet. A cart that contains them goes to Square Online as before.
+- **Drinks and desserts (20 Dec 2026):** connected for all 75 items plus every size and option. A milk name that exists in two lists is sent with the list name, e.g. `{ "name": "Oat Milk", "list": "Milk Option (Full Cream standard) - Hot" }`.
+  - Exception: **Extra shot on 6 iced coffees.** Square doesn't have that option on these items, so a cart with it continues on Square Online until the option is added in Square.
+- End-to-end test: the real page generated 266 cart lines, and the Worker priced every one exactly the same as the page.
 
 ## Production test-case data (verified from Square on 1 Dec 2026)
 
@@ -108,4 +110,4 @@ Location: AMAZONA Gordon `LDBQA6RWNF29Q`
 | `Could not reach the Worker` | Wrong URL, or a site not on the allowed list is calling | Check the URL |
 
 ## Tests (for developers)
-The Worker was tested offline with a mocked Square that uses real data from the AMAZONA catalogue. 24 cases passed (including SKUs, option names and automatic takeaway), including the price, sold-out options, a store that doesn't carry an item, a price mismatch, hours, a 401, CORS, the seed step and the webhook signature.
+The Worker was tested offline with a mocked Square that uses real data from the AMAZONA catalogue. 27 cases passed, plus 266 end-to-end lines covering all bowls, drinks and desserts, including the price, sold-out options, a store that doesn't carry an item, a price mismatch, hours, a 401, CORS, the seed step and the webhook signature.
