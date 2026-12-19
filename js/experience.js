@@ -31,8 +31,20 @@
   };
   function rnd(seed) { let t = seed >>> 0; return () => { t = (t + 0x6D2B79F5) >>> 0; let x = Math.imul(t ^ (t >>> 15), 1 | t); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; } // mulberry32
   function hash(str) { let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
-  // A point on the top of the soft serve mound (centre 150,104; flatter near the edges)
-  function spot(r, spread) { const a = (r() * 2 - 1) * (spread || 1); const x = 150 + a * 74; const y = 136 - Math.cos(a * 1.25) * 30 + (r() - .5) * 16; return [x, y]; }
+  // Toppings sit on the real bowl photos (from the AMAZONA menu board). All photos share one cup geometry
+  // in a 300×300 frame: rim centre (139,182), about 240 wide. Each base has its own swirl height.
+  const PHOTO = {
+    "Organic açaí": { img: "via", baked: true, swirlTop: 6, swirlBottom: 158, half: y => 8 + y * .33 },
+    "Vegan coconut": { img: "base-coconut", swirlTop: 100, swirlBottom: 162, half: y => Math.max(4, (y - 96) * .62) },
+    "Açaí & vegan coconut twist": { img: "base-twist", swirlTop: 104, swirlBottom: 162, half: y => Math.max(4, (y - 100) * .62) },
+  };
+  const RIM = { cx: 139, cy: 176, rx: 100, ry: 9 };
+  // A spot on the rim ring (fruit, crunch) or on the swirl (sprinkles, seeds)
+  function spot(r, zone, p) {
+    if (zone === "swirl") { const y = p.swirlTop + 18 + r() * (p.swirlBottom - p.swirlTop - 24); const h = p.half(y); return [RIM.cx + (r() * 2 - 1) * h * .8, y]; }
+    const a = Math.PI * (r() * 1.0 + .0) - Math.PI; // front half of the rim, left to right
+    return [RIM.cx + Math.cos(a) * RIM.rx * (.55 + r() * .45), RIM.cy + Math.abs(Math.sin(a)) * RIM.ry * (r() * 2 - .4)];
+  }
 
   const G = {
     banana: (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r() * 60 - 30})"><ellipse rx="9" ry="6" fill="#F7E9AE" stroke="#E2C86E" stroke-width="1.2"/><circle cx="-2" cy="0" r="1" fill="#B79A4C"/><circle cx="2" cy="-1" r="1" fill="#B79A4C"/><circle cx="1" cy="2" r="1" fill="#B79A4C"/></g>`,
@@ -70,53 +82,53 @@
     "Rose petals": [G.petal, 2], "Plant protein powder": [G.dots("#F3EEE3", 18, .9), 2],
   };
 
-  function softServe(base) {
-    const twist = base === "Açaí & vegan coconut twist";
-    const [a, a2] = base === "Vegan coconut" ? COL.coco : COL.acai;
-    const [b, b2] = twist ? COL.coco : [a, a2];
-    // three stacked swirls; the twist alternates colours
-    const tiers = [[150, 148, 96, 28, a, a2], [150, 120, 74, 24, b, b2], [150, 94, 48, 18, a, a2]];
-    return tiers.map(([cx, cy, rx, ry, f, s]) => `<path d="M${cx - rx} ${cy} Q${cx - rx} ${cy - ry * 1.6} ${cx} ${cy - ry * 1.5} Q${cx + rx} ${cy - ry * 1.6} ${cx + rx} ${cy} Q${cx} ${cy + ry * .6} ${cx - rx} ${cy}Z" fill="${f}"/><path d="M${cx - rx * .7} ${cy - ry * .5} Q${cx} ${cy - ry * 1.3} ${cx + rx * .7} ${cy - ry * .5}" stroke="${s}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>`).join("") +
-      `<path d="M150 58 q-7 7 0 14" stroke="${twist ? COL.coco[0] : a}" stroke-width="8" stroke-linecap="round" fill="none"/>`;
+  const SWIRL_ITEMS = new Set(["Chia seeds", "Cacao nibs", "3-mix quinoa", "Golden flaxseeds", "Shredded coconut", "Rose petals", "Plant protein powder", "Biscoff crumbs", "Oreo crumbs", "Crushed pistachios", "Crushed macadamia", "Crushed almonds", "Pistachio kataifi", "Organic goji berries"]);
+  function drizzle(color, i, p) {
+    // a ribbon of sauce zig-zagging down the swirl
+    const y0 = p.swirlTop + 16 + i * 9, y1 = p.swirlBottom - 4;
+    let d = "", dir = 1;
+    for (let y = y0; y < y1; y += 16) { const h = p.half(y) * .92; d += (d ? " L" : "M") + (RIM.cx - dir * h).toFixed(1) + " " + y + " Q" + RIM.cx + " " + (y + 10) + " " + (RIM.cx + dir * h).toFixed(1) + " " + (y + 8); dir = -dir; }
+    return `<path d="${d}" stroke="${color}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="#fff" stroke-opacity=".28" stroke-width="1.4" fill="none" stroke-linecap="round" transform="translate(-1 -1.4)"/>`;
   }
-  function drizzle(color, i) {
-    const y0 = 112 + i * 8, amp = 7 + (i % 3) * 2;
-    return `<path d="M74 ${y0 + 14} C100 ${y0 - amp} 126 ${y0 + amp + 10} 150 ${y0} S198 ${y0 - amp} 226 ${y0 + 14}" stroke="${color}" stroke-width="5.5" fill="none" stroke-linecap="round" opacity=".95"/><circle cx="${112 + i * 23}" cy="${y0 + 20}" r="3.2" fill="${color}"/>`;
+  const photoURL = n => "img/bowls/" + n + ".webp";
+  const PHOTO_DATA = {}; // data: URLs for the story canvas (external images don't draw into a canvas from an SVG)
+  async function photoData(n) {
+    if (PHOTO_DATA[n]) return PHOTO_DATA[n];
+    const b = await (await fetch(photoURL(n))).blob();
+    return (PHOTO_DATA[n] = await new Promise(ok => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.readAsDataURL(b); }));
   }
   // toppings: array of web names in pick order. Returns {svg, keys}
   function bowlSVG(state, opts) {
     opts = opts || {};
-    const size = state.size, scale = { Starter: .86, Classic: .94, Power: 1, Ultimate: 1.06 }[size] || 1;
-    const picks = ["Granola (Amazon Power)", "Strawberries", "Banana", ...state.toppings]; // V.I.A. comes with granola, strawberry, banana
-    const parts = [], keys = [];
-    const count = {};
+    const p = PHOTO[state.base] || PHOTO["Organic açaí"];
+    const scale = { Starter: .88, Classic: .94, Power: 1, Ultimate: 1.05 }[state.size] || 1;
+    // The açaí photo already shows the V.I.A. toppings (granola, strawberries, banana); other bases draw them.
+    const picks = [...(p.baked ? [] : ["Granola (Amazon Power)", "Strawberries", "Banana"]), ...state.toppings];
+    const parts = [], keys = [], count = {};
     let dz = 0;
     picks.forEach((name, idx) => {
       count[name] = (count[name] || 0) + 1;
-      const key = name + "#" + count[name] + (idx < 3 ? "#base" : "");
-      if (COL.sauce[name]) { parts.push([5, key, drizzle(COL.sauce[name], dz++)]); keys.push(key); return; }
+      const key = name + "#" + count[name] + (!p.baked && idx < 3 ? "#base" : "");
+      if (COL.sauce[name]) { parts.push([5, key, drizzle(COL.sauce[name], dz++, p)]); keys.push(key); return; }
       const look = LOOK[name]; if (!look) return;
-      const [fn, n, kind] = look, r = rnd(hash(key));
+      const [fn, n, kind] = look, r = rnd(hash(key + state.base));
+      const big = (x, y, svg, k) => `<g transform="translate(${x} ${y}) scale(${k || 1.75}) translate(${-x} ${-y})">${svg}</g>`;
       let g = "";
-      const big = (x, y, svg) => `<g transform="translate(${x} ${y}) scale(1.4) translate(${-x} ${-y})">${svg}</g>`;
-      if (kind === "top") g = big(150, 74, fn(150, 74 - (count[name] - 1) * 4, r));
-      else if (kind === "stand") { const [x] = spot(r, .7); const X = Math.round(x); g = big(X, 114, fn(X, 114, r)); }
-      else for (let i = 0; i < n; i++) { const [x, y] = spot(r); const X = Math.round(x * 10) / 10, Y = Math.round(y * 10) / 10; g += big(X, Y, fn(X, Y, r)); }
-      parts.push([kind === "stand" ? 7 : kind === "top" ? 8 : 4, key, g]); keys.push(key);
+      if (kind === "top") { const x = 196 - (count[name] - 1) * 14; g = big(x, 172, fn(x, 172, r), 1.9); }
+      else if (kind === "stand") { const left = hash(key) % 2; const x = left ? 92 : 186; g = big(x, 166, fn(x, 166, r), 1.8); }
+      else { const zone = SWIRL_ITEMS.has(name) ? "swirl" : "rim"; for (let i = 0; i < n; i++) { const [x, y] = spot(r, zone, p); const X = Math.round(x * 10) / 10, Y = Math.round(y * 10) / 10; g += big(X, Y, fn(X, Y, r), zone === "swirl" ? 1.35 : 1.75); } }
+      parts.push([kind === "stand" ? 7 : kind === "top" ? 8 : SWIRL_ITEMS.has(name) ? 3 : 6, key, g]); keys.push(key);
     });
-    parts.sort((p, q) => p[0] - q[0]);
+    parts.sort((a, b) => a[0] - b[0]);
     const anim = opts.newKeys || new Set();
     const body = parts.map(([, k, g]) => `<g class="tp${anim.has(k) ? " drop" : ""}" data-k="${esc(k)}">${g}</g>`).join("");
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 250" role="img" aria-label="${esc(opts.label || "Your bowl")}">
-      <defs><linearGradient id="bw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF8"/><stop offset="1" stop-color="#EADFCB"/></linearGradient></defs>
-      <ellipse cx="150" cy="238" rx="${88 * scale}" ry="8" fill="#000" opacity=".16"/>
-      <g transform="translate(150 160) scale(${scale}) translate(-150 -160)">
-        ${softServe(state.base)}
-        ${body}
-        <path d="M50 158 Q56 232 150 234 Q244 232 250 158 Z" fill="url(#bw)"/>
-        <path d="M50 158 H250" stroke="#C4993B" stroke-width="3"/>
-        <path d="M58 178 Q150 194 242 178" stroke="#511E2C" stroke-width="15" fill="none" opacity=".95"/>
-        <text x="150" y="191" text-anchor="middle" font-family="Georgia,serif" font-size="10" letter-spacing="3.4" fill="#C4993B">AMAZONA</text>
+    const href = opts.embed && PHOTO_DATA[p.img] ? PHOTO_DATA[p.img] : photoURL(p.img);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 300 300" role="img" aria-label="${esc(opts.label || "Your bowl")}">
+      <defs><filter id="tsh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.3" flood-color="#2a0f14" flood-opacity=".38"/></filter></defs>
+      <ellipse cx="139" cy="290" rx="${96 * scale}" ry="7" fill="#000" opacity=".14"/>
+      <g transform="translate(139 290) scale(${scale}) translate(-139 -290)">
+        <image href="${href}" xlink:href="${href}" x="0" y="0" width="300" height="300" preserveAspectRatio="xMidYMid meet"/>
+        <g filter="url(#tsh)">${body}</g>
       </g></svg>`;
     return { svg, keys };
   }
@@ -141,6 +153,10 @@
   $("byoSummary").insertAdjacentHTML("afterbegin", `<div class="bowlviz" aria-hidden="true"></div>`);
   $("steps").insertAdjacentHTML("beforebegin", `<div class="byo-mini"><div class="bowlviz" aria-hidden="true"></div><div><span>Your bowl</span><b id="byoMiniTotal"></b></div><button type="button" id="byoMiniAdd">Add</button></div>`);
   $("byoMiniAdd").onclick = () => $("byoAdd").click();
+
+  // Base pills show the real soft serve
+  const BASE_IMG = { "Organic açaí": "base-acai", "Açaí & vegan coconut twist": "base-twist", "Vegan coconut": "base-coconut" };
+  document.querySelectorAll('#steps .pills[data-g="base"] .pill').forEach(pl => { const f = BASE_IMG[pl.dataset.n]; if (f) { pl.classList.add("pill-img"); pl.insertAdjacentHTML("afterbegin", `<img src="img/bowls/${f}.webp" alt="" width="44" height="44" loading="lazy">`); } });
 
   // Social proof from real orders (13–19 Dec 2026, AMAZONA Gordon): most-added paid toppings
   const POPULAR = { "Nutella": "Most added", "Biscoff": "Fan favourite", "Peanut butter": "Fan favourite" };
@@ -177,7 +193,7 @@
       <input id="shareName" maxlength="40" placeholder="e.g. Jan's Pistachio Dream" autocomplete="off">
       <div class="share-actions">
         <button class="btn" id="shareLink" type="button" style="background:var(--accent);color:var(--accent-fg)">Share link</button>
-        <button class="btn btn-ghost" id="shareStory" type="button">Story image</button>
+        <button class="btn btn-outline" id="shareStory" type="button">Story image</button>
       </div>
       <p class="share-note" id="shareNote" role="status"></p>
       <p class="share-tag">Post it and tag <b>@amazona_au</b> for a chance to be <b>Bowl of the Week</b>.</p>
@@ -213,10 +229,11 @@
     const W = 1080, H = 1920, c = document.createElement("canvas"); c.width = W; c.height = H;
     const x = c.getContext("2d");
     const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#5C2333"); g.addColorStop(1, "#3A141F"); x.fillStyle = g; x.fillRect(0, 0, W, H);
-    x.fillStyle = "rgba(220,239,253,.08)"; x.beginPath(); x.arc(W / 2, 760, 470, 0, Math.PI * 2); x.fill();
+    x.fillStyle = "rgba(220,239,253,.08)"; x.beginPath(); x.arc(W / 2, 690, 430, 0, Math.PI * 2); x.fill();
     x.textAlign = "center"; x.fillStyle = "#C4993B"; x.font = "600 56px 'Playfair Display', Georgia, serif"; x.fillText("A M A Z O N A", W / 2, 170);
     x.fillStyle = "rgba(247,241,232,.75)"; x.font = "500 26px Montserrat, sans-serif"; x.fillText("GORDON  ·  ORGANIC AÇAÍ SOFT SERVE", W / 2, 222);
-    const bowl = await loadSVG(bowlSVG(st).svg); x.drawImage(bowl, 90, 330, 900, 750);
+    await photoData((PHOTO[st.base] || PHOTO['Organic açaí']).img).catch(() => {});
+    const bowl = await loadSVG(bowlSVG(st, { embed: true }).svg); x.drawImage(bowl, 160, 290, 760, 760);
     x.fillStyle = "#F7F1E8"; x.font = "600 84px 'Playfair Display', Georgia, serif";
     let y = 1190; for (const l of wrap(x, name, 940).slice(0, 2)) { x.fillText(l, W / 2, y); y += 96; }
     x.fillStyle = "#C4993B"; x.font = "italic 400 38px Lora, Georgia, serif";
