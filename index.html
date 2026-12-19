@@ -224,6 +224,41 @@ section[id]{scroll-margin-top:70px}
   .bq-grid{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:no-preference){.add,.opt,.pill,.btn{transition:background .15s,color .15s,border-color .15s}}
+/* Experience layer: live bowl, share, order again, smart upsell */
+.bowlviz svg{display:block;width:100%;height:auto}
+.summary .bowlviz{max-width:240px;margin:-6px auto 6px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.25))}
+.byo-mini{display:none}
+.tp.drop{animation:drop .55s cubic-bezier(.2,1.4,.4,1) both;transform-box:view-box}
+@keyframes drop{0%{transform:translateY(-70px);opacity:0}70%{opacity:1}100%{transform:none}}
+.pill .pop{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.04em;margin-left:6px;padding:2px 6px;border-radius:999px;background:var(--gold);color:#3A141F}
+.share-btn{width:100%;margin-top:8px;background:transparent;color:var(--hero-fg);border-color:rgba(247,241,232,.5)}
+.btn-ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.share-sheet .panel{max-width:440px}
+.share-sheet h2{font-size:26px;margin-top:8px}
+.share-sub{color:var(--muted);margin:6px 0 0}
+.share-viz{max-width:220px;margin:8px auto}
+.share-sheet label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.share-sheet input{width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.share-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.share-note{min-height:1.4em;font-size:13px;color:var(--fg);margin:10px 0 0;word-break:break-all}
+.share-tag{font-size:13px;color:var(--muted);margin:6px 0 0}
+.shared-ribbon{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;background:var(--chip);color:var(--chip-fg);border-radius:14px;padding:12px 16px;margin:0 0 18px}
+.shared-ribbon b{font-family:var(--display);font-size:18px}
+.again{margin-top:18px}
+.again-card{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.again-card b{display:block;font-family:var(--display);font-size:18px}
+.again-card small{color:var(--muted)}
+.again-card .eyebrow{color:var(--gold-ink)}
+.smart-up{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--chip);color:var(--chip-fg);border-radius:12px;padding:10px 12px;font-size:13px;margin:10px 0}
+.smart-up button{border:0;border-radius:999px;padding:8px 14px;font-weight:700;background:var(--accent);color:var(--accent-fg);cursor:pointer;white-space:nowrap}
+@media (max-width:860px){
+  .summary .bowlviz{display:none}
+  .byo-mini{display:flex;align-items:center;gap:10px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 66px);z-index:5;background:var(--hero-bg);color:var(--hero-fg);border-radius:16px;padding:6px 14px 6px 6px;margin-bottom:14px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+  .byo-mini .bowlviz{width:96px;flex:none}
+  .byo-mini span{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+  .byo-mini b{font-family:var(--display);font-size:24px}
+  .byo-mini button{margin-left:auto;border:0;border-radius:999px;padding:10px 18px;font-weight:700;background:var(--blue);color:var(--burgundy);cursor:pointer}
+}
 </style>
 
 </head>
@@ -289,7 +324,7 @@ section[id]{scroll-margin-top:70px}
     </div>
     <div class="byo">
       <div id="steps"></div>
-      <aside class="summary" aria-live="polite">
+      <aside class="summary" id="byoSummary" aria-live="polite">
         <div class="eyebrow" style="color:var(--gold)">Your bowl</div>
         <h3>V.I.A. Original</h3>
         <ul id="sumList"></ul>
@@ -689,7 +724,7 @@ function fillSlots(){const now=new Date(),m=sydMin(now),open=m>=420&&m<=1245,sel
   for(let t=Math.max(Math.ceil((m+20)/15)*15,420);t<=1245&&open;t+=15)sel.insertAdjacentHTML("beforeend",`<option value="${new Date(now.getTime()+(t-m)*60000).toISOString()}">Today ${lab(t)}</option>`);
   $("pkPay").disabled=!open;
   if(!open){$("pkErr").textContent="Online ordering is open 7am to 8:45pm. See you then!";$("pkErr").hidden=false}}
-$("checkoutBtn").addEventListener("click",e=>{if(!direct())return;e.preventDefault();
+$("checkoutBtn").addEventListener("click",e=>{if(!direct()){window.AMZ_SAVE&&AMZ_SAVE();return}e.preventDefault();
   $("checkoutBtn").hidden=true;$("pickup").hidden=false;$("pkErr").hidden=true;fillSlots();$("pkName").focus()});
 $("pkBack").onclick=()=>{$("pickup").hidden=true;$("checkoutBtn").hidden=false};
 $("pickup").addEventListener("submit",async e=>{e.preventDefault();
@@ -699,10 +734,14 @@ $("pickup").addEventListener("submit",async e=>{e.preventDefault();
   payKey=payKey||(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)+"-"+Math.random().toString(36).slice(2));
   const body={idempotency_key:payKey,expected_total_cents:Math.round(cart.reduce((a,c)=>a+c.price,0)*100),
     pickup:Object.assign({name:$("pkName").value.trim(),phone:$("pkPhone").value.trim()},$("pkTime").value?{time:$("pkTime").value}:{}),
-    lines:cart.map(c=>({sku:c.sku,quantity:1,modifiers:(c.mods||[]).map(x=>typeof x==="string"?{name:x}:x)}))};
+    lines:cart.map(c=>({sku:c.sku,quantity:1,modifiers:(c.mods||[]).map(x=>typeof x==="string"?{name:x}:x)})),
+    attribution:window.AMZ_ATTR||{}};
   try{const r=await fetch(CHECKOUT_API.replace(/\/+$/,"")+"/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
     const d=await r.json();
-    if(r.ok&&d.url){location.href=d.url;return}
+    if(r.ok&&d.url){window.AMZ_SAVE&&AMZ_SAVE();location.href=d.url;return}
+    if(d.error==="PRICE_CHANGED"&&d.quote&&d.quote.lines&&d.quote.lines.length===cart.length){
+      d.quote.lines.forEach((q,i)=>{cart[i].price=q.unit_cents/100});renderCart();$("checkoutBtn").hidden=true;$("pickup").hidden=false;
+      payKey=null;err("Our prices changed since you added these. Your order now totals "+fmt(cart.reduce((a,c)=>a+c.price,0))+". Tap pay to continue.");btn.disabled=false;btn.textContent="Pay securely with Square";return}
     payKey=null;err(d.message||"Checkout is unavailable right now. Please try again or order at the counter.")}
   catch(x){payKey=null;err("We couldn't reach checkout. Check your connection and try again.")}
   btn.disabled=false;btn.textContent="Pay securely with Square"});
@@ -710,5 +749,7 @@ renderCart();
 
 let tt;function toast(m){const el=$("toast");el.textContent=m;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,1600)}
 </script>
+<script src="js/qr.js"></script>
+<script src="js/experience.js"></script>
 </body>
 </html>

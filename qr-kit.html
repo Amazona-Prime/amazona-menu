@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AMAZONA QR Print Kit</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Lora:ital@1&family=Montserrat:wght@500;600;700&display=swap">
+<style>
+  :root{--burgundy:#511E2C;--cream:#F7F1E8;--gold:#C4993B;--blue:#DCEFFD}
+  *{box-sizing:border-box}
+  body{margin:0;background:#EEE6DA;color:#2A1418;font-family:Montserrat,system-ui,sans-serif}
+  .screen{max-width:880px;margin:0 auto;padding:24px 16px}
+  .screen h1{font-family:"Playfair Display",Georgia,serif;color:var(--burgundy);margin:0 0 6px}
+  .screen p{margin:0 0 12px;color:#6E5A5E}
+  .screen button{background:var(--burgundy);color:var(--cream);border:0;border-radius:999px;padding:12px 20px;font:600 14px Montserrat,sans-serif;cursor:pointer}
+  .sheet{background:#fff;width:210mm;min-height:297mm;margin:16px auto;padding:10mm;display:grid;grid-template-columns:105mm 1fr;gap:8mm;align-content:start}
+  /* Counter card: A6 portrait 105×148mm */
+  .card{width:105mm;height:148mm;background:var(--burgundy);color:var(--cream);border-radius:4mm;padding:9mm 8mm;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .card .wm{font-family:"Playfair Display",Georgia,serif;color:var(--gold);letter-spacing:.32em;font-size:15pt;margin-left:.32em}
+  .card .sub{font-size:6.5pt;letter-spacing:.24em;opacity:.8;margin-top:1mm}
+  .card h2{font-family:"Playfair Display",Georgia,serif;font-size:21pt;line-height:1.05;margin:7mm 0 2mm;font-weight:600}
+  .card .tag{font-family:Lora,Georgia,serif;font-style:italic;color:var(--gold);font-size:10pt}
+  .card .qr{width:52mm;height:52mm;margin:6mm 0 4mm;background:var(--cream);border-radius:3mm;padding:1mm}
+  .card ol{list-style:none;padding:0;margin:0;font-size:7.5pt;line-height:1.6}
+  .card ol b{color:var(--blue)}
+  .card .url{margin-top:auto;font-size:6.5pt;opacity:.75}
+  /* Cup stickers: 40mm round, 3 × 5 */
+  .stickers{display:grid;grid-template-columns:repeat(2,40mm);gap:4mm;align-content:start}
+  .stk{width:40mm;height:40mm;border-radius:50%;background:var(--cream);border:.6mm solid var(--burgundy);display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .stk .qr{width:23mm;height:23mm}
+  .stk b{font-family:"Playfair Display",Georgia,serif;color:var(--burgundy);font-size:6pt;letter-spacing:.24em;margin-top:.8mm}
+  .stk span{font-size:4.6pt;color:var(--burgundy);font-weight:600;letter-spacing:.06em}
+  .note{grid-column:1/-1;font-size:8pt;color:#6E5A5E}
+  @media print{
+    @page{size:A4;margin:0}
+    body{background:#fff}
+    .screen{display:none}
+    .sheet{margin:0;box-shadow:none}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="screen">
+  <h1>QR print kit</h1>
+  <p>One A4 page: a counter card (A6, cut along the edge) and 10 round cup stickers (40 mm). Each QR records where the customer came from, so we can see which one brings orders.</p>
+  <button type="button" onclick="window.print()">Print or save as PDF</button>
+</div>
+<div class="sheet">
+  <div class="card">
+    <div class="wm">AMAZONA</div>
+    <div class="sub">GORDON · ORGANIC AÇAÍ SOFT SERVE</div>
+    <h2>Skip the queue.<br>Build your bowl.</h2>
+    <div class="tag">Order on your phone, pick up at the counter</div>
+    <div class="qr" data-qr="qr-counter"></div>
+    <ol>
+      <li><b>1</b> Scan &amp; build your bowl</li>
+      <li><b>2</b> Pay securely with Square</li>
+      <li><b>3</b> We call your name</li>
+    </ol>
+    <div class="url">@amazona_au</div>
+  </div>
+  <div class="stickers" id="stickers"></div>
+  <p class="note">QR links: counter → ?src=qr-counter · cups → ?src=qr-cup. They open the online menu at amazona-prime.github.io/amazona-menu, which moves to menu.amazona.com.au automatically once the domain is connected, so printed codes keep working.</p>
+</div>
+<script src="js/qr.js"></script>
+<script>
+  const BASE = "https://amazona-prime.github.io/amazona-menu/";
+  function qrSVG(text, fg, bg) {
+    const q = AMZQR(text), n = q.size, m = 1; let d = "";
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.dark(r, c)) d += `M${c + m} ${r + m}h1v1h-1z`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n + 2 * m} ${n + 2 * m}" width="100%" height="100%" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="${bg}"/><path d="${d}" fill="${fg}"/></svg>`;
+  }
+  document.getElementById("stickers").innerHTML = Array.from({ length: 10 }, () =>
+    `<div class="stk"><div class="qr" data-qr="qr-cup"></div><b>AMAZONA</b><span>ORDER AHEAD</span></div>`).join("");
+  document.querySelectorAll("[data-qr]").forEach(el => { el.innerHTML = qrSVG(BASE + "?src=" + el.dataset.qr, "#3A141F", "#F7F1E8"); });
+</script>
+</body>
+</html>

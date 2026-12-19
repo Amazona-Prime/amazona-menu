@@ -329,7 +329,13 @@ async function handleCheckout(req, env, now) {
   const key = /^[A-Za-z0-9-]{16,64}$/.test(String(body.idempotency_key || '')) ? body.idempotency_key : crypto.randomUUID();
   const ref = 'WEB-' + key.replace(/-/g, '').slice(0, 8).toUpperCase();
 
-  const order = {
+  // Where the order came from (QR on cups/counter, a shared bowl link) — for measuring what works
+  const at = body.attribution || {};
+  const metadata = {};
+  if (typeof at.src === 'string' && /^[a-z0-9-]{1,30}$/.test(at.src)) metadata.web_src = at.src;
+  if (at.shared === true) metadata.shared_bowl = 'yes';
+
+  const order = Object.assign({
     location_id: priced.location_id,
     reference_id: ref,
     source: { name: 'AMAZONA Online Menu' },
@@ -349,7 +355,7 @@ async function handleCheckout(req, env, now) {
         note: pickup.note,
       }, pickup.pickupAt ? { schedule_type: 'SCHEDULED', pickup_at: pickup.pickupAt } : { schedule_type: 'ASAP' }),
     }],
-  };
+  }, Object.keys(metadata).length ? { metadata } : {});
 
   const link = await square(env, 'POST', '/v2/online-checkout/payment-links', {
     idempotency_key: key,
