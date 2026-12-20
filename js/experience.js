@@ -34,9 +34,10 @@
   // Toppings sit on the real bowl photos (from the AMAZONA menu board). All photos share one cup geometry
   // in a 300×300 frame: rim centre (139,182), about 240 wide. Each base has its own swirl height.
   const PHOTO = {
+    // V.I.A. photo for each base (AMAZONA_All_Bowl_Bases_v01): granola, strawberries and banana are already in the picture
     "Organic açaí": { img: "via", baked: true, swirlTop: 6, swirlBottom: 158, half: y => 8 + y * .33 },
-    "Vegan coconut": { img: "base-coconut", swirlTop: 100, swirlBottom: 162, half: y => Math.max(4, (y - 96) * .62) },
-    "Açaí & vegan coconut twist": { img: "base-twist", swirlTop: 104, swirlBottom: 162, half: y => Math.max(4, (y - 100) * .62) },
+    "Vegan coconut": { img: "via-coconut", baked: true, swirlTop: 6, swirlBottom: 158, half: y => 8 + y * .33 },
+    "Açaí & vegan coconut twist": { img: "via-twist", baked: true, swirlTop: 6, swirlBottom: 158, half: y => 8 + y * .33 },
   };
   const RIM = { cx: 139, cy: 176, rx: 100, ry: 9 };
   // A spot on the rim ring (fruit, crunch) or on the swirl (sprinkles, seeds)
